@@ -13,6 +13,10 @@ The site is in development and is not online yet. The project setup and the auto
 - **Prettier** keeps the format consistent, so reviews focus on the code.
 - **GitHub Actions** runs the same checks on every pull request, so nothing depends on someone remembering to run them.
 
+## Decisions
+
+I record the important technical decisions in `docs/adr`. The first one explains [why I chose Astro](docs/adr/0001-site-technology.md).
+
 ## Getting started
 
 You need Node.js 26. The version is set in `.nvmrc`.
