@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Miguel Zuluaga's portfolio
+
+The source code of my portfolio: a website where recruiters and developers can explore my projects and the technical decisions behind them.
+
+## Status
+
+The site is in development and is not online yet. The project setup and the automated checks are ready, and the next step is to build the pages.
+
+## Tech stack
+
+- **Astro** builds the pages as static HTML and adds JavaScript only where a page needs it. Most of this site is content, so it does not need a full React application.
+- **TypeScript** finds type errors before the site is published.
+- **Prettier** keeps the format consistent, so reviews focus on the code.
+- **GitHub Actions** runs the same checks on every pull request, so nothing depends on someone remembering to run them.
+
+## Decisions
+
+I record the important technical decisions in `docs/adr`. The first one explains [why I chose Astro](docs/adr/0001-site-technology.md).
+
+## Getting started
+
+You need Node.js 26. The version is set in `.nvmrc`.
 
 ```sh
-npm create astro@latest -- --template minimal
+git clone https://github.com/mzmiguelwd/portfolio-workspace.git
+cd portfolio-workspace
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then open `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Scripts
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command                | Action                                   |
+| :--------------------- | :--------------------------------------- |
+| `npm run dev`          | Starts the development server            |
+| `npm run build`        | Builds the site into `dist/`             |
+| `npm run preview`      | Serves the built site locally            |
+| `npm run check`        | Checks the types                         |
+| `npm run format`       | Formats all the files                    |
+| `npm run format:check` | Checks the format without changing files |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## How changes reach main
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+I create a branch, commit my changes and open a pull request. GitHub Actions then checks the format, types and build. When the checks pass, I squash and merge the pull request and delete the branch. Direct pushes to `main` are blocked.
