@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light dark;
+
+  --color-page: light-dark(#ffffff, #14101c);
+  --color-panel: light-dark(#e8e5ee, #241c33);
+  --color-text: light-dark(#29203a, #f1edf8);
+  --color-text-muted: light-dark(#655c74, #b3a9c4);
+  --color-divider: light-dark(#d5cfe0, #3b3150);
+  --color-link-hover: light-dark(#5c4a85, #c3a5ff);
+  --color-accent: light-dark(#7a50cc, #b791ff);
+}
