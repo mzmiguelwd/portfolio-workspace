@@ -5,6 +5,8 @@ const en = {
   headline: 'I build software and keep it running.',
   intro:
     "I'm Miguel Zuluaga, a full-stack developer from Cali, Colombia. I'm looking for my first full-time role.",
+  language: 'Language',
+  switchTheme: 'Switch theme',
 };
 
 const es: typeof en = {
@@ -14,6 +16,8 @@ const es: typeof en = {
   headline: 'Construyo software y lo mantengo en marcha.',
   intro:
     'Soy Miguel Zuluaga, desarrollador full-stack de Cali, Colombia. Estoy buscando mi primera oportunidad laboral a tiempo completo.',
+  language: 'Idioma',
+  switchTheme: 'Cambiar tema',
 };
 
 export const messages = { en, es };

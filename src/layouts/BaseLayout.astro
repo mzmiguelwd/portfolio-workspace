@@ -44,7 +44,7 @@ const { title, description, locale } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <SiteHeader />
+    <SiteHeader locale={locale} />
     <main>
       <slot />
     </main>

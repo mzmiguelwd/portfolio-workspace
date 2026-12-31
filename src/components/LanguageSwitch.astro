@@ -1,0 +1,58 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+import { getLocalePaths } from '../i18n/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const paths = getLocalePaths(Astro.url.pathname);
+const languages = [
+  { code: 'en', label: 'EN, English' },
+  { code: 'es', label: 'ES, Español' },
+] as const;
+---
+
+<nav aria-label={messages[locale].language}>
+  {languages.map(({ code, label }) => (
+    <a
+      href={paths[code]}
+      lang={code}
+      hreflang={code}
+      aria-label={label}
+      aria-current={code === locale ? 'true' : undefined}
+    >
+      {code.toUpperCase()}
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  a[aria-current] {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+</style>

@@ -3,10 +3,6 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  i18n: {
-    locales: ['en', 'es'],
-    defaultLocale: 'en',
-  },
   fonts: [
     {
       provider: fontProviders.local(),
