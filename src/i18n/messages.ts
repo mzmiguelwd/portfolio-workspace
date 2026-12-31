@@ -11,6 +11,9 @@ const en = {
   projects: 'Projects',
   kitchenAlt: 'Naticake kitchen screen with a live queue of orders',
   counterAlt: 'Naticake checkout screen with two cookies in the order',
+  screens: 'Naticake screens',
+  kitchenCaption: 'Kitchen: orders arrive live, sorted by delivery time.',
+  counterCaption: 'Counter: build the order and charge it.',
 };
 
 const es: typeof en = {
@@ -26,6 +29,10 @@ const es: typeof en = {
   projects: 'Proyectos',
   kitchenAlt: 'Pantalla de cocina de Naticake con una cola de pedidos en vivo',
   counterAlt: 'Pantalla de caja de Naticake con dos galletas en el pedido',
+  screens: 'Pantallas de Naticake',
+  kitchenCaption:
+    'Cocina: los pedidos llegan en vivo, ordenados por hora de entrega.',
+  counterCaption: 'Caja: arma el pedido y cobra.',
 };
 
 export const messages = { en, es };
