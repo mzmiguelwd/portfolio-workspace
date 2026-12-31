@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { messages, type Locale } from '../i18n/messages';
+import LightText from './LightText.astro';
 
 interface Props {
   locale: Locale;
@@ -16,14 +17,20 @@ const text = messages[locale];
   locale={locale}
 >
   <section class="hero container">
-    <h1>
-      <span class="line">
-        <span class="rise">{text.headlineStart}</span>
-      </span>
-      <span class="line">
-        <span class="rise">{text.headlineEnd}</span>
-      </span>
-    </h1>
+    <LightText>
+      <h1>
+        <span class="line">
+          <span class="rise">
+            <span class="lit">{text.headlineStart}</span>
+          </span>
+        </span>
+        <span class="line">
+          <span class="rise">
+            <span class="lit">{text.headlineEnd}</span>
+          </span>
+        </span>
+      </h1>
+    </LightText>
     <p>{text.intro}</p>
   </section>
 </BaseLayout>
@@ -47,12 +54,16 @@ const text = messages[locale];
   .line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.24em;
     margin-bottom: -0.18em;
   }
 
-  .rise {
+  .rise,
+  .lit {
     display: block;
+  }
+
+  .lit {
+    padding-bottom: 0.24em;
   }
 
   p {

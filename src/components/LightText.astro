@@ -1,0 +1,101 @@
+<light-text>
+  <slot />
+</light-text>
+
+<script>
+  class LightText extends HTMLElement {
+    connectedCallback() {
+      const lines = this.querySelectorAll<HTMLElement>('.lit');
+
+      const isSweeping = () =>
+        lines[0]
+          .getAnimations()
+          .some((animation) => animation instanceof CSSAnimation);
+
+      this.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' || isSweeping()) return;
+
+        for (const line of lines) {
+          const box = line.getBoundingClientRect();
+
+          line.style.setProperty('--light-x', `${event.clientX - box.left}px`);
+          line.style.setProperty('--light-y', `${event.clientY - box.top}px`);
+        }
+
+        // Apply the position first, so the light appears under the mouse
+        // instead of sliding from the place where it was last seen.
+        this.getBoundingClientRect();
+        this.classList.add('is-on');
+      });
+
+      this.addEventListener('pointerleave', () => {
+        this.classList.remove('is-on');
+      });
+    }
+  }
+
+  customElements.define('light-text', LightText);
+</script>
+
+<style is:global>
+  @property --light-size {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  @property --light-x {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  @property --light-y {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+
+  light-text {
+    display: block;
+  }
+
+  light-text .lit {
+    background-image: radial-gradient(
+      circle var(--light-size) at var(--light-x) var(--light-y),
+      var(--color-light) 12%,
+      var(--color-text)
+    );
+    background-clip: text;
+    color: transparent;
+    transition: --light-size 0.6s ease-out;
+  }
+
+  light-text.is-on .lit {
+    --light-size: max(7rem, 24vw);
+    transition:
+      --light-size 0.6s ease-out,
+      --light-x 0.15s ease-out,
+      --light-y 0.15s ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    light-text .lit {
+      animation: light-sweep 2s 0.65s ease-in-out;
+    }
+  }
+
+  @keyframes light-sweep {
+    from {
+      --light-x: -10%;
+    }
+
+    40% {
+      --light-size: max(7rem, 24vw);
+    }
+
+    to {
+      --light-x: 90%;
+    }
+  }
+</style>
