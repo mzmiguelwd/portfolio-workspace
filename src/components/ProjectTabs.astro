@@ -1,0 +1,150 @@
+---
+interface Props {
+  label: string;
+  projects: { id: string; name: string }[];
+}
+
+const { label, projects } = Astro.props;
+---
+
+<project-tabs>
+  <nav class="container" aria-label={label}>
+    {projects.map(({ id, name }) => (
+      <a href={`#${id}`}>{name}</a>
+    ))}
+  </nav>
+  <div class="panels">
+    <slot />
+  </div>
+</project-tabs>
+
+<script>
+  class ProjectTabs extends HTMLElement {
+    connectedCallback() {
+      const links = [...this.querySelectorAll<HTMLAnchorElement>('nav a')];
+      const panels = [...this.querySelectorAll<HTMLElement>('.panels > *')];
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const show = (id: string) => {
+        for (const link of links) {
+          if (link.hash === `#${id}`) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+
+        for (const panel of panels) panel.hidden = panel.id !== id;
+      };
+
+      const openFromAddress = () => {
+        const linked = panels.find((panel) => `#${panel.id}` === location.hash);
+
+        show((linked ?? panels[0]).id);
+        if (linked) this.scrollIntoView();
+      };
+
+      this.querySelector('nav')?.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest('a');
+
+        // Let the browser handle "open in a new tab" and similar clicks.
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        event.preventDefault();
+        history.replaceState(null, '', link.hash);
+
+        const update = () => show(link.hash.slice(1));
+
+        if (calm.matches || !document.startViewTransition) update();
+        else document.startViewTransition(update);
+      });
+
+      window.addEventListener('hashchange', openFromAddress);
+      openFromAddress();
+    }
+  }
+
+  customElements.define('project-tabs', ProjectTabs);
+</script>
+
+<style is:global>
+  project-tabs {
+    display: block;
+  }
+
+  project-tabs nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(1.25rem, 3.4vw, 2.75rem);
+  }
+
+  project-tabs nav a {
+    position: relative;
+    padding-block: 0.75rem 1.125rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.6875rem);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  project-tabs nav a::after {
+    position: absolute;
+    inset: auto 0 0.5rem;
+    height: 2px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  project-tabs nav a[aria-current] {
+    color: var(--color-text);
+  }
+
+  project-tabs nav a[aria-current]::after {
+    transform: none;
+  }
+
+  project-tabs .panels {
+    view-transition-name: project-panel;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    project-tabs nav a::after {
+      transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.1, 1);
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+
+    ::view-transition-group(project-panel) {
+      animation-duration: 0.5s;
+    }
+
+    ::view-transition-old(project-panel),
+    ::view-transition-new(project-panel) {
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    ::view-transition-new(project-panel) {
+      animation: panel-in 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(project-panel) {
+      animation: none;
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

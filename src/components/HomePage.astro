@@ -5,6 +5,7 @@ import { messages, type Locale } from '../i18n/messages';
 import LightText from './LightText.astro';
 import NaticakeScreens from './NaticakeScreens.astro';
 import ProjectPanel from './ProjectPanel.astro';
+import ProjectTabs from './ProjectTabs.astro';
 import ServerRelease from './ServerRelease.astro';
 
 interface Props {
@@ -42,7 +43,13 @@ const projects = (
     <p>{text.intro}</p>
   </section>
 
-  <section aria-label={text.projects}>
+  <ProjectTabs
+    label={text.projects}
+    projects={projects.map(({ data }) => ({
+      id: data.visual,
+      name: data.name,
+    }))}
+  >
     {projects.map(({ data }) => {
       const Visual = visuals[data.visual];
 
@@ -52,7 +59,7 @@ const projects = (
         </ProjectPanel>
       );
     })}
-  </section>
+  </ProjectTabs>
 </BaseLayout>
 
 <style>

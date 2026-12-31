@@ -9,7 +9,7 @@ interface Props {
 const { name, summary, role, visual } = Astro.props;
 ---
 
-<article style={`--panel: var(--color-panel-${visual})`}>
+<article id={visual} style={`--panel: var(--color-panel-${visual})`}>
   <div class="content container">
     <div class="text">
       <h2>{name}</h2>
