@@ -14,6 +14,16 @@ const en = {
   screens: 'Naticake screens',
   kitchenCaption: 'Kitchen: orders arrive live, sorted by delivery time.',
   counterCaption: 'Counter: build the order and charge it.',
+
+  visitors: 'Visitors',
+  releaseAlt: 'Two versions of an app on the same server: blue and green',
+  versionOne: 'Version 1',
+  versionTwo: 'Version 2',
+  promote: 'Promote green',
+  blueCaption:
+    'Visitors use blue. Green is ready, and I test it at a preview address.',
+  greenCaption:
+    'Visitors use green now. If something fails, I can go back to blue.',
 };
 
 const es: typeof en = {
@@ -33,6 +43,16 @@ const es: typeof en = {
   kitchenCaption:
     'Cocina: los pedidos llegan en vivo, ordenados por hora de entrega.',
   counterCaption: 'Caja: arma el pedido y cobra.',
+
+  visitors: 'Visitantes',
+  releaseAlt: 'Dos versiones de una app en el mismo servidor: azul y verde',
+  versionOne: 'Versión 1',
+  versionTwo: 'Versión 2',
+  promote: 'Promover verde',
+  blueCaption:
+    'Los visitantes usan azul. Verde está lista y la pruebo en una dirección de vista previa.',
+  greenCaption:
+    'Ahora los visitantes usan verde. Si algo falla, puedo volver a azul.',
 };
 
 export const messages = { en, es };

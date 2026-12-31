@@ -3,12 +3,13 @@ interface Props {
   name: string;
   summary: string;
   role: string;
+  visual: string;
 }
 
-const { name, summary, role } = Astro.props;
+const { name, summary, role, visual } = Astro.props;
 ---
 
-<article>
+<article style={`--panel: var(--color-panel-${visual})`}>
   <div class="content container">
     <div class="text">
       <h2>{name}</h2>
@@ -23,7 +24,7 @@ const { name, summary, role } = Astro.props;
 
 <style>
   article {
-    background: var(--color-panel);
+    background: var(--panel);
   }
 
   .content {
