@@ -24,6 +24,17 @@ const en = {
     'Visitors use blue. Green is ready, and I test it at a preview address.',
   greenCaption:
     'Visitors use green now. If something fails, I can go back to blue.',
+
+  fish: 'fish',
+  jellyfish: 'jellyfish',
+  starfish: 'starfish',
+  seaUrchin: 'sea urchin',
+  sceneAlt: 'Illustration of an underwater scene with four detected animals',
+  enhanced: 'Enhanced',
+  original: 'Original',
+  compare: 'How much of the image is enhanced',
+  compareCaption:
+    'Drag to compare. This is an illustration, not a real result.',
 };
 
 const es: typeof en = {
@@ -53,6 +64,18 @@ const es: typeof en = {
     'Los visitantes usan azul. Verde está lista y la pruebo en una dirección de vista previa.',
   greenCaption:
     'Ahora los visitantes usan verde. Si algo falla, puedo volver a azul.',
+
+  fish: 'pez',
+  jellyfish: 'medusa',
+  starfish: 'estrella de mar',
+  seaUrchin: 'erizo de mar',
+  sceneAlt:
+    'Ilustración de una escena submarina con cuatro animales detectados',
+  enhanced: 'Mejorada',
+  original: 'Original',
+  compare: 'Qué parte de la imagen está mejorada',
+  compareCaption:
+    'Arrastra para comparar. Es una ilustración, no un resultado real.',
 };
 
 export const messages = { en, es };

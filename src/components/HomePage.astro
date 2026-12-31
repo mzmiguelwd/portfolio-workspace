@@ -7,6 +7,7 @@ import NaticakeScreens from './NaticakeScreens.astro';
 import ProjectPanel from './ProjectPanel.astro';
 import ProjectTabs from './ProjectTabs.astro';
 import ServerRelease from './ServerRelease.astro';
+import UnderwaterScene from './UnderwaterScene.astro';
 
 interface Props {
   locale: Locale;
@@ -14,7 +15,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const text = messages[locale];
-const visuals = { naticake: NaticakeScreens, server: ServerRelease };
+const visuals = {
+  naticake: NaticakeScreens,
+  server: ServerRelease,
+  underwater: UnderwaterScene,
+};
 const projects = (
   await getCollection('projects', ({ id }) => id.startsWith(`${locale}/`))
 ).sort((a, b) => a.data.order - b.data.order);
