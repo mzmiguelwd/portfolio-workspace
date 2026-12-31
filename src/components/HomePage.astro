@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+---
+
+<BaseLayout
+  title={text.homeTitle}
+  description={text.homeDescription}
+  locale={locale}
+>
+  <section class="hero container">
+    <h1>{text.headline}</h1>
+    <p>{text.intro}</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    padding-block: var(--space-xl);
+  }
+
+  p {
+    max-width: 35rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lead);
+  }
+</style>

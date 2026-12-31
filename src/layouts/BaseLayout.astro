@@ -2,18 +2,19 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import type { Locale } from '../i18n/messages';
 
 interface Props {
   title: string;
   description: string;
-  lang?: 'en' | 'es';
+  locale: Locale;
 }
 
-const { title, description, lang = 'en' } = Astro.props;
+const { title, description, locale } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
