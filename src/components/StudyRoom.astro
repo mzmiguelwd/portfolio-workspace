@@ -1,0 +1,138 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+
+// Where each camera goes: in the grid, and in the column while sharing.
+const cameras = [
+  { x: 16, y: 16, columnY: 16, wall: '#5b6fa8', shirt: '#f0b35a' },
+  { x: 288, y: 16, columnY: 105, wall: '#4f8a7b', shirt: '#e7c6ec' },
+  { x: 16, y: 188, columnY: 194, wall: '#8a5f86', shirt: '#9fd0e8' },
+  { x: 288, y: 188, columnY: 283, wall: '#a8694f', shirt: '#f4e3c1' },
+];
+---
+
+<div class="room">
+  <svg viewBox="0 0 560 368" role="img" aria-label={text.roomAlt}>
+    <rect width="560" height="368" rx="10" fill="#141a29"></rect>
+
+    <g class="screen">
+      <rect x="16" y="16" width="404" height="336" rx="8" fill="#f7f8fc"></rect>
+      <rect x="44" y="46" width="190" height="20" rx="4" fill="#33415f"></rect>
+      <path
+        d="M44 98 H388 M44 124 H360 M44 150 H376"
+        stroke="#b9c3da"
+        stroke-width="9"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M76 318 V262 M140 318 V226 M204 318 V244 M268 318 V200 M332 318 V184"
+        stroke="#7a50cc"
+        stroke-width="34"
+      ></path>
+    </g>
+
+    {cameras.map(({ x, y, columnY, wall, shirt }) => (
+      <g
+        class="camera"
+        style={`--x: ${x}px; --y: ${y}px; --column-y: ${columnY}px`}
+      >
+        <rect width="256" height="164" rx="8" fill={wall} />
+        <path d="M66 164 C66 116 190 116 190 164Z" fill={shirt} />
+        <circle cx="128" cy="78" r="34" fill="#f1d3bd" />
+        <path
+          d="M94 76 C92 30 164 30 162 76 C146 58 118 56 94 76Z"
+          fill="#2b2233"
+        />
+        <circle cx="234" cy="22" r="8" fill="#6fe0a0" />
+      </g>
+    ))}
+  </svg>
+
+  <div class="controls">
+    <label>
+      <input type="checkbox" role="switch" />
+      {text.shareScreen}
+    </label>
+    <p class="on-cameras">{text.camerasCaption}</p>
+    <p class="on-sharing">{text.sharingCaption}</p>
+  </div>
+</div>
+
+<style>
+  .room {
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .camera {
+    transform: translate(var(--x), var(--y));
+  }
+
+  .screen {
+    opacity: 0;
+    transform: scale(0.94);
+    transform-origin: 218px 184px;
+  }
+
+  .room:has(:checked) .camera {
+    transform: translate(436px, var(--column-y)) scale(0.42);
+  }
+
+  .room:has(:checked) .screen {
+    opacity: 1;
+    transform: none;
+  }
+
+  .controls {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  p {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .room:not(:has(:checked)) .on-sharing,
+  .room:has(:checked) .on-cameras {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .camera,
+    .screen {
+      transition:
+        transform 0.7s cubic-bezier(0.2, 0.8, 0.1, 1),
+        opacity 0.4s;
+    }
+  }
+</style>

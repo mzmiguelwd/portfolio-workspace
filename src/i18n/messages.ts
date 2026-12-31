@@ -35,6 +35,12 @@ const en = {
   compare: 'How much of the image is enhanced',
   compareCaption:
     'Drag to compare. This is an illustration, not a real result.',
+
+  roomAlt: 'Illustration of a video call with four students',
+  shareScreen: 'Share screen',
+  camerasCaption: 'Four students in a study room, each with their camera on.',
+  sharingCaption:
+    'The screen uses its own connection, so no camera is interrupted.',
 };
 
 const es: typeof en = {
@@ -76,6 +82,13 @@ const es: typeof en = {
   compare: 'Qué parte de la imagen está mejorada',
   compareCaption:
     'Arrastra para comparar. Es una ilustración, no un resultado real.',
+
+  roomAlt: 'Ilustración de una videollamada con cuatro estudiantes',
+  shareScreen: 'Compartir pantalla',
+  camerasCaption:
+    'Cuatro estudiantes en una sala, cada uno con su cámara encendida.',
+  sharingCaption:
+    'La pantalla usa su propia conexión, así que ninguna cámara se corta.',
 };
 
 export const messages = { en, es };
