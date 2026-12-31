@@ -2,9 +2,10 @@ const en = {
   homeTitle: 'Miguel Zuluaga | Full-stack developer',
   homeDescription:
     'Projects by Miguel Zuluaga, a full-stack developer from Cali, Colombia, with the technical decisions behind each one.',
-  headline: 'I build software and keep it running.',
+  headlineStart: 'I build software',
+  headlineEnd: 'and keep it running.',
   intro:
-    "I'm Miguel Zuluaga, a full-stack developer from Cali, Colombia. I'm looking for my first full-time role.",
+    "I'm a full-stack developer from Cali, Colombia. I'm looking for my first full-time role, and I'm not waiting for it to start building.",
   language: 'Language',
   switchTheme: 'Switch theme',
 };
@@ -13,9 +14,10 @@ const es: typeof en = {
   homeTitle: 'Miguel Zuluaga | Desarrollador full-stack',
   homeDescription:
     'Proyectos de Miguel Zuluaga, desarrollador full-stack de Cali, Colombia, con las decisiones técnicas detrás de cada uno.',
-  headline: 'Construyo software y lo mantengo en marcha.',
+  headlineStart: 'Construyo software',
+  headlineEnd: 'y lo mantengo en marcha.',
   intro:
-    'Soy Miguel Zuluaga, desarrollador full-stack de Cali, Colombia. Estoy buscando mi primera oportunidad laboral a tiempo completo.',
+    'Soy desarrollador full-stack de Cali, Colombia. Busco mi primera oportunidad a tiempo completo y, mientras llega, sigo construyendo.',
   language: 'Idioma',
   switchTheme: 'Cambiar tema',
 };

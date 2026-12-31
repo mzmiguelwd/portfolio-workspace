@@ -8,6 +8,7 @@
   --color-divider: light-dark(#d5cfe0, #3b3150);
   --color-link-hover: light-dark(#5c4a85, #c3a5ff);
   --color-accent: light-dark(#7a50cc, #b791ff);
+  --color-light: light-dark(#8a5fe0, #b18cff);
 
   --text-small: 1rem;
   --text-body: 1.125rem;
