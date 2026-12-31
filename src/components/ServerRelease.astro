@@ -1,0 +1,176 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+---
+
+<div class="release">
+  <svg viewBox="0 0 560 420" role="img" aria-label={text.releaseAlt}>
+    <g class="lines">
+      <path d="M130 210 C230 210 230 100 330 100"></path>
+      <path d="M130 210 C230 210 230 320 330 320"></path>
+    </g>
+    <path class="flow blue" d="M130 210 C230 210 230 100 330 100"></path>
+    <path class="flow green" d="M130 210 C230 210 230 320 330 320"></path>
+    <circle cx="72" cy="210" r="60"></circle>
+    <text class="visitors" x="72" y="216">
+      {text.visitors}
+    </text>
+    <g class="version blue">
+      <rect x="330" y="40" width="220" height="120" rx="6"></rect>
+      <text class="name" x="354" y="92">
+        Blue
+      </text>
+      <text x="354" y="124">
+        {text.versionOne}
+      </text>
+    </g>
+    <g class="version green">
+      <rect x="330" y="260" width="220" height="120" rx="6"></rect>
+      <text class="name" x="354" y="312">
+        Green
+      </text>
+      <text x="354" y="344">
+        {text.versionTwo}
+      </text>
+    </g>
+  </svg>
+
+  <div class="controls">
+    <label>
+      <input type="checkbox" role="switch" />
+      {text.promote}
+    </label>
+    <p class="on-blue">{text.blueCaption}</p>
+    <p class="on-green">{text.greenCaption}</p>
+  </div>
+</div>
+
+<style>
+  .release {
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .lines {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    opacity: 0.35;
+  }
+
+  .flow {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 1 27;
+  }
+
+  .flow.blue {
+    stroke: light-dark(#2f5fb3, #8fb4ff);
+  }
+
+  .flow.green {
+    stroke: light-dark(#1b6b44, #7fd6a8);
+  }
+
+  circle {
+    fill: currentColor;
+  }
+
+  .visitors {
+    fill: var(--panel);
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .version {
+    fill: #ffffff;
+  }
+
+  .version.blue {
+    transform-origin: 330px 100px;
+  }
+
+  .version.green {
+    transform-origin: 330px 320px;
+  }
+
+  .version.blue rect {
+    fill: #2f5fb3;
+  }
+
+  .version.green rect {
+    fill: #1b6b44;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 30px;
+  }
+
+  .controls {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: #1b6b44;
+  }
+
+  p {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .release:not(:has(:checked)) :is(.flow.green, .on-green),
+  .release:has(:checked) :is(.flow.blue, .on-blue) {
+    visibility: hidden;
+  }
+
+  .release:not(:has(:checked)) .version.green,
+  .release:has(:checked) .version.blue {
+    transform: scale(0.88);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flow {
+      animation: flow 1s linear infinite;
+    }
+
+    .version {
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.1, 1);
+    }
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+</style>

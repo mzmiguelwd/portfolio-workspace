@@ -5,6 +5,7 @@ import { messages, type Locale } from '../i18n/messages';
 import LightText from './LightText.astro';
 import NaticakeScreens from './NaticakeScreens.astro';
 import ProjectPanel from './ProjectPanel.astro';
+import ServerRelease from './ServerRelease.astro';
 
 interface Props {
   locale: Locale;
@@ -12,9 +13,10 @@ interface Props {
 
 const { locale } = Astro.props;
 const text = messages[locale];
-const projects = await getCollection('projects', ({ id }) =>
-  id.startsWith(`${locale}/`),
-);
+const visuals = { naticake: NaticakeScreens, server: ServerRelease };
+const projects = (
+  await getCollection('projects', ({ id }) => id.startsWith(`${locale}/`))
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
@@ -41,11 +43,15 @@ const projects = await getCollection('projects', ({ id }) =>
   </section>
 
   <section aria-label={text.projects}>
-    {projects.map(({ data }) => (
-      <ProjectPanel name={data.name} summary={data.summary} role={data.role}>
-        <NaticakeScreens locale={locale} />
-      </ProjectPanel>
-    ))}
+    {projects.map(({ data }) => {
+      const Visual = visuals[data.visual];
+
+      return (
+        <ProjectPanel {...data}>
+          <Visual locale={locale} />
+        </ProjectPanel>
+      );
+    })}
   </section>
 </BaseLayout>
 

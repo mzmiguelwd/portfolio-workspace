@@ -7,6 +7,7 @@ const projects = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number(),
+    visual: z.enum(['naticake', 'server']),
     summary: z.string(),
     role: z.string(),
   }),
