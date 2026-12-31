@@ -15,3 +15,13 @@ details:
 The owner took her orders on WhatsApp. At the end of each day, she counted the sales by hand and copied them into Excel to know how much she had sold, and of what.
 
 It took time every day, and comparing one day with another was difficult.
+
+## Three technical decisions
+
+### The kitchen sees new orders live
+
+The kitchen needed to see each new order without refreshing the page. I considered asking the server every few seconds, which wastes requests, and WebSockets, which let both sides send messages.
+
+**I chose Server-Sent Events.** The information only travels from the server to the screen, so a two-way channel was not necessary. When the kitchen starts an order, that is a normal request.
+
+**What it cost.** If the connection drops, the screen misses the new events. When it reconnects, it loads the full list again, because the database is the only source of truth. The connections also live in the memory of one server, so with more servers I would need a shared channel.
