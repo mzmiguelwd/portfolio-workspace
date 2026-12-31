@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+
+  --color-page: light-dark(#ffffff, #14101c);
+  --color-panel: light-dark(#e8e5ee, #241c33);
+  --color-text: light-dark(#29203a, #f1edf8);
+  --color-text-muted: light-dark(#655c74, #b3a9c4);
+  --color-divider: light-dark(#d5cfe0, #3b3150);
+  --color-link-hover: light-dark(#5c4a85, #c3a5ff);
+  --color-accent: light-dark(#7a50cc, #b791ff);
+
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-lead: 1.25rem;
+  --text-section-title: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-page-title: clamp(2.5rem, 1.2rem + 5.6vw, 5.5rem);
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4.5rem;
+
+  --page-width: 74rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

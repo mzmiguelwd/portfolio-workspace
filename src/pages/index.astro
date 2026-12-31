@@ -1,16 +1,30 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Miguel Zuluaga | Full-stack developer"
+  description="Projects by Miguel Zuluaga, a full-stack developer from Cali, Colombia, with the technical decisions behind each one."
+>
+  <section class="hero container">
+    <h1>I build software and keep it running.</h1>
+    <p>
+      I'm Miguel Zuluaga, a full-stack developer from Cali, Colombia. I'm
+      looking for my first full-time role.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    padding-block: var(--space-xl);
+  }
+
+  p {
+    max-width: 35rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lead);
+  }
+</style>

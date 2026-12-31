@@ -1,0 +1,23 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="container">
+  <a href="/">Miguel Zuluaga</a>
+  <ThemeToggle />
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-m);
+  }
+
+  a {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-decoration: none;
+  }
+</style>
