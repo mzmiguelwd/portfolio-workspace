@@ -33,3 +33,13 @@ Necesitaba mostrar y probar la app real sin alterar las ventas de la clienta. Lo
 **Elegí marcar los datos de prueba.** Todo lo que crea una cuenta de desarrollador se guarda como prueba. Lo decide el servidor según el rol de la cuenta, nunca el navegador, y cada consulta filtra por esa marca. Además, la base de datos rechaza un pedido que no coincida con su cliente.
 
 **Lo que costó.** Cada consulta nueva debe recordar el filtro, o los pedidos de prueba se mezclarían con las ventas reales. Los dos tipos también comparten el mismo contador, así que mis pruebas dejan saltos en los números de pedido de la clienta. Con más presupuesto, usaría un entorno aparte.
+
+### Un bot de WhatsApp guiado en lugar de IA
+
+Los clientes ya pedían por WhatsApp, así que quería un bot que recibiera esos pedidos. Probé que una IA llevara toda la conversación. Los modelos gratuitos muchas veces no estaban disponibles o tardaban demasiado en responder preguntas sencillas, y la clienta no necesitaba pagar por uno mejor.
+
+**Elegí un flujo guiado** con botones y listas. Es predecible, y una persona puede tomar el chat en cualquier momento.
+
+**Lo que costó.** El bot está construido y probado, pero no está en uso. Activarlo exigía otra línea o cambios en el número que sus clientes ya conocen, y el beneficio todavía no lo justificaba.
+
+**Lo que aprendí.** También era nuestro proyecto de fin de carrera, y queríamos mostrar estas integraciones. En un proyecto normal, compararía el beneficio real con el costo antes de construir.
