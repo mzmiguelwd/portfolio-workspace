@@ -10,6 +10,14 @@ const projects = defineCollection({
     visual: z.enum(['naticake', 'server', 'underwater', 'space-uv']),
     summary: z.string(),
     role: z.string(),
+    // Only the projects with details have their own page.
+    details: z
+      .object({
+        status: z.string(),
+        technologies: z.array(z.string()),
+        code: z.url(),
+      })
+      .optional(),
   }),
 });
 

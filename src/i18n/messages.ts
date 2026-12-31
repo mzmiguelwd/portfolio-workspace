@@ -41,6 +41,13 @@ const en = {
   camerasCaption: 'Four students in a study room, each with their camera on.',
   sharingCaption:
     'The screen uses its own connection, so no camera is interrupted.',
+
+  readCase: 'Read the case study',
+  role: 'My role',
+  status: 'Status',
+  technologies: 'Technologies',
+  code: 'Code',
+  viewCode: 'View it on GitHub',
 };
 
 const es: typeof en = {
@@ -89,6 +96,13 @@ const es: typeof en = {
     'Cuatro estudiantes en una sala, cada uno con su cámara encendida.',
   sharingCaption:
     'La pantalla usa su propia conexión, así que ninguna cámara se corta.',
+
+  readCase: 'Leer el caso de estudio',
+  role: 'Mi rol',
+  status: 'Estado',
+  technologies: 'Tecnologías',
+  code: 'Código',
+  viewCode: 'Verlo en GitHub',
 };
 
 export const messages = { en, es };
