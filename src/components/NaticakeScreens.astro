@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import counter from '../assets/naticake/counter.jpeg';
+import kitchen from '../assets/naticake/kitchen.jpeg';
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const size = {
+  widths: [180, 270, 360, 540],
+  sizes: '(max-width: 640px) 45vw, 270px',
+};
+---
+
+<div class="screens">
+  <Image src={kitchen} alt={text.kitchenAlt} {...size} />
+  <Image src={counter} alt={text.counterAlt} {...size} />
+</div>
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(0.875rem, 1.8vw, 1.5rem);
+  }
+</style>

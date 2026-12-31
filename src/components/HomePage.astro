@@ -1,7 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { messages, type Locale } from '../i18n/messages';
 import LightText from './LightText.astro';
+import NaticakeScreens from './NaticakeScreens.astro';
+import ProjectPanel from './ProjectPanel.astro';
 
 interface Props {
   locale: Locale;
@@ -9,6 +12,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const text = messages[locale];
+const projects = await getCollection('projects', ({ id }) =>
+  id.startsWith(`${locale}/`),
+);
 ---
 
 <BaseLayout
@@ -32,6 +38,14 @@ const text = messages[locale];
       </h1>
     </LightText>
     <p>{text.intro}</p>
+  </section>
+
+  <section aria-label={text.projects}>
+    {projects.map(({ data }) => (
+      <ProjectPanel name={data.name} summary={data.summary} role={data.role}>
+        <NaticakeScreens locale={locale} />
+      </ProjectPanel>
+    ))}
   </section>
 </BaseLayout>
 
@@ -66,11 +80,11 @@ const text = messages[locale];
     padding-bottom: 0.24em;
   }
 
-  p {
+  .hero p {
     max-width: 34em;
     margin-top: var(--space-l);
     font-size: var(--text-lead);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   @media (prefers-reduced-motion: no-preference) {

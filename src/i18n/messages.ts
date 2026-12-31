@@ -8,6 +8,9 @@ const en = {
     "I'm a full-stack developer from Cali, Colombia. I'm looking for my first full-time role, and I'm not waiting for it to start building.",
   language: 'Language',
   switchTheme: 'Switch theme',
+  projects: 'Projects',
+  kitchenAlt: 'Naticake kitchen screen with a live queue of orders',
+  counterAlt: 'Naticake checkout screen with two cookies in the order',
 };
 
 const es: typeof en = {
@@ -20,6 +23,9 @@ const es: typeof en = {
     'Soy desarrollador full-stack de Cali, Colombia. Busco mi primera oportunidad a tiempo completo y, mientras llega, sigo construyendo.',
   language: 'Idioma',
   switchTheme: 'Cambiar tema',
+  projects: 'Proyectos',
+  kitchenAlt: 'Pantalla de cocina de Naticake con una cola de pedidos en vivo',
+  counterAlt: 'Pantalla de caja de Naticake con dos galletas en el pedido',
 };
 
 export const messages = { en, es };
