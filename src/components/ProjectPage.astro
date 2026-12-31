@@ -1,0 +1,96 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { messages, type Locale } from '../i18n/messages';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+  project: CollectionEntry<'projects'>;
+}
+
+const { locale, project } = Astro.props;
+const { name, summary, role, visual, details } = project.data;
+const { Content } = await render(project);
+const text = messages[locale];
+---
+
+<BaseLayout
+  title={`${name} | Miguel Zuluaga`}
+  description={summary}
+  locale={locale}
+>
+  <article>
+    <header id={visual} style={`--panel: var(--color-panel-${visual})`}>
+      <div class="container">
+        <h1>{name}</h1>
+        <p class="summary">{summary}</p>
+        <dl>
+          <div>
+            <dt>{text.role}</dt>
+            <dd>{role}</dd>
+          </div>
+          <div>
+            <dt>{text.status}</dt>
+            <dd>{details?.status}</dd>
+          </div>
+          <div>
+            <dt>{text.technologies}</dt>
+            <dd>{details?.technologies.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>{text.code}</dt>
+            <dd>
+              <a href={details?.code}>{text.viewCode}</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="story container">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  header {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+    background: var(--panel);
+    color: var(--color-text);
+  }
+
+  .summary {
+    max-width: 30em;
+    margin-top: var(--space-l);
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-l) 4.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    max-width: 32em;
+    margin: 0.25rem 0 0;
+    text-wrap: pretty;
+  }
+
+  .story {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .story :global(p) {
+    max-width: 38em;
+    margin-top: var(--space-m);
+    text-wrap: pretty;
+  }
+</style>
