@@ -38,9 +38,10 @@ Then open `http://localhost:4321`.
 | `npm run build`        | Builds the site into `dist/`             |
 | `npm run preview`      | Serves the built site locally            |
 | `npm run check`        | Checks the types                         |
+| `npm test`             | Runs the unit tests                      |
 | `npm run format`       | Formats all the files                    |
 | `npm run format:check` | Checks the format without changing files |
 
 ## How changes reach main
 
-I create a branch, commit my changes and open a pull request. GitHub Actions then checks the format, types and build. When the checks pass, I squash and merge the pull request and delete the branch. Direct pushes to `main` are blocked.
+I create a branch, commit my changes and open a pull request. GitHub Actions then checks the format, types, tests and build. When the checks pass, I squash and merge the pull request and delete the branch. Direct pushes to `main` are blocked.
