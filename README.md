@@ -41,6 +41,7 @@ Then open `http://localhost:4321`.
 | `npm test`             | Runs the unit tests                      |
 | `npm run format`       | Formats all the files                    |
 | `npm run format:check` | Checks the format without changing files |
+| `npm run verify`       | Runs all the checks and the build        |
 
 ## How changes reach main
 

@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import counter from '../assets/naticake/counter.jpeg';
+import kitchen from '../assets/naticake/kitchen.jpeg';
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const size = {
+  widths: [180, 270, 360, 540],
+  sizes: '(max-width: 640px) 45vw, 270px',
+};
+---
+
+<div class="screens" role="radiogroup" aria-label={text.screens}>
+  <label>
+    <input type="radio" name="naticake-screen" value="kitchen" checked />
+    <Image src={kitchen} alt={text.kitchenAlt} {...size} />
+  </label>
+  <label>
+    <input type="radio" name="naticake-screen" value="counter" />
+    <Image src={counter} alt={text.counterAlt} {...size} />
+  </label>
+  <p class="kitchen">{text.kitchenCaption}</p>
+  <p class="counter">{text.counterCaption}</p>
+</div>
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(0.875rem, 1.8vw, 1.5rem);
+    opacity: 0.62;
+    transform: translateY(5%) scale(0.86);
+  }
+
+  label:hover img {
+    opacity: 0.85;
+  }
+
+  input:checked + img {
+    opacity: 1;
+    transform: none;
+  }
+
+  input:focus-visible + img {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  p {
+    grid-area: 2 / 1 / 3 / 3;
+    text-align: center;
+    visibility: hidden;
+  }
+
+  .screens:has([value='kitchen']:checked) .kitchen,
+  .screens:has([value='counter']:checked) .counter {
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition:
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.1, 1),
+        opacity 0.5s;
+    }
+  }
+</style>
