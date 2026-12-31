@@ -4,6 +4,7 @@
   --color-page: light-dark(#ffffff, #14101c);
   --color-panel-naticake: light-dark(#e8e5ee, #241c33);
   --color-panel-server: light-dark(#dce6da, #18291f);
+  --color-panel-underwater: #12363f;
   --color-text: light-dark(#29203a, #f1edf8);
   --color-text-muted: light-dark(#655c74, #b3a9c4);
   --color-divider: light-dark(#d5cfe0, #3b3150);

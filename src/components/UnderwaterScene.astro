@@ -1,0 +1,210 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const boxes = [
+  { x: 98, y: 104, width: 198, height: 94, name: text.fish },
+  { x: 356, y: 78, width: 126, height: 170, name: text.jellyfish },
+  { x: 82, y: 322, width: 136, height: 130, name: text.starfish },
+  { x: 334, y: 324, width: 140, height: 124, name: text.seaUrchin },
+];
+---
+
+<image-compare>
+  <div class="sea">
+    {['original', 'enhanced'].map((version) => (
+      <svg class={version} viewBox="0 0 560 470" aria-hidden="true">
+        <g>
+          <path
+            fill="#c9b98f"
+            d="M0 392 C90 362 150 404 250 384 S430 356 560 392 V470 H0Z"
+          />
+          <path
+            fill="#f3a65a"
+            d="M110 150 C140 108 210 108 246 146 L284 118 L278 150 L284 184 L246 156 C210 194 140 192 110 150Z"
+          />
+          <circle cx="140" cy="146" r="6" fill="#12363f" />
+          <path
+            stroke="#fff4df"
+            stroke-width="8"
+            d="M178 122 V180 M204 124 V178"
+          />
+          <path
+            fill="#e7c6ec"
+            d="M368 130 C368 76 470 76 470 130 C452 142 440 126 419 138 C398 126 386 142 368 130Z"
+          />
+          <path
+            fill="none"
+            stroke="#e7c6ec"
+            stroke-width="5"
+            stroke-linecap="round"
+            d="M384 140 C376 176 396 190 386 226 M408 142 C402 182 420 196 410 236 M432 142 C438 180 420 200 432 230 M454 140 C462 174 446 188 456 220"
+          />
+          <path
+            fill="#e8694a"
+            stroke="#e8694a"
+            stroke-width="10"
+            stroke-linejoin="round"
+            d="M150 336 L166 372 L204 376 L176 402 L184 440 L150 420 L116 440 L124 402 L96 376 L134 372Z"
+          />
+          <g transform="translate(404 392)">
+            <path
+              fill="#2c1b3d"
+              d="M0 -58 L8 -30 L30 -50 L28 -22 L54 -28 L36 -6 L60 8 L32 14 L40 38 L14 28 L0 50 L-14 28 L-40 38 L-32 14 L-60 8 L-36 -6 L-54 -28 L-28 -22 L-30 -50 L-8 -30Z"
+            />
+            <circle r="26" fill="#49305f" />
+          </g>
+        </g>
+      </svg>
+    ))}
+
+    <svg viewBox="0 0 560 470" role="img" aria-label={text.sceneAlt}>
+      {boxes.map(({ name, ...box }) => (
+        <>
+          <rect class="box" {...box} />
+          <text x={box.x} y={box.y - 10}>
+            {name}
+          </text>
+        </>
+      ))}
+    </svg>
+
+    <input type="range" min="4" max="96" value="50" aria-label={text.compare} />
+    <span class="handle" aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="21" fill="#ffffff" />
+        <path d="M17 15 L10 22 L17 29 M27 15 L34 22 L27 29" />
+      </svg>
+    </span>
+  </div>
+
+  <p class="labels">
+    <span>{text.enhanced}</span>
+    <span>{text.original}</span>
+  </p>
+  <p>{text.compareCaption}</p>
+</image-compare>
+
+<script>
+  class ImageCompare extends HTMLElement {
+    connectedCallback() {
+      const slider = this.querySelector('input');
+
+      slider?.addEventListener('input', () => {
+        this.style.setProperty('--cut', `${slider.value}%`);
+      });
+    }
+  }
+
+  customElements.define('image-compare', ImageCompare);
+</script>
+
+<style>
+  image-compare {
+    --cut: 50%;
+
+    display: grid;
+    gap: 0.75rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  .sea {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 560 / 470;
+    border-radius: 6px;
+  }
+
+  .sea > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .original {
+    background: #1c5a66;
+  }
+
+  .original g {
+    opacity: 0.5;
+    filter: blur(3px) saturate(0.6);
+  }
+
+  .original g g {
+    opacity: 1;
+    filter: none;
+  }
+
+  .enhanced {
+    background: #23707d;
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+
+  .box {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+  }
+
+  text {
+    fill: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+    opacity: 0;
+    touch-action: pan-y;
+  }
+
+  .handle {
+    position: absolute;
+    inset-block: 0;
+    left: var(--cut);
+    width: 2px;
+    background: #ffffff;
+    pointer-events: none;
+    translate: -50%;
+  }
+
+  .handle svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+
+  .handle path {
+    fill: none;
+    stroke: #12363f;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  input:focus-visible + .handle svg {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+</style>

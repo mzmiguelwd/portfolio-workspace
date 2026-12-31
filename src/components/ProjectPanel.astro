@@ -25,6 +25,12 @@ const { name, summary, role, visual } = Astro.props;
 <style>
   article {
     background: var(--panel);
+    color: var(--color-text);
+  }
+
+  /* This panel is dark in both themes. */
+  #underwater {
+    color-scheme: dark;
   }
 
   .content {
