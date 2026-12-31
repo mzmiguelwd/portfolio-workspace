@@ -16,21 +16,65 @@ const text = messages[locale];
   locale={locale}
 >
   <section class="hero container">
-    <h1>{text.headline}</h1>
+    <h1>
+      <span class="line">
+        <span class="rise">{text.headlineStart}</span>
+      </span>
+      <span class="line">
+        <span class="rise">{text.headlineEnd}</span>
+      </span>
+    </h1>
     <p>{text.intro}</p>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    display: grid;
-    gap: var(--space-l);
-    padding-block: var(--space-xl);
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 9vw, 7.625rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  /* The Spanish headline is longer, so it needs a smaller size. */
+  h1:lang(es) {
+    font-size: clamp(1.75rem, 8vw, 6.75rem);
+  }
+
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.24em;
+    margin-bottom: -0.18em;
+  }
+
+  .rise {
+    display: block;
   }
 
   p {
-    max-width: 35rem;
-    color: var(--color-text-muted);
+    max-width: 34em;
+    margin-top: var(--space-l);
     font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .line + .line .rise {
+      animation-delay: 0.11s;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(112%);
+    }
   }
 </style>
