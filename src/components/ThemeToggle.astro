@@ -1,0 +1,91 @@
+<theme-toggle>
+  <button type="button" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <mask id="moon-shadow">
+        <rect width="24" height="24" fill="white"></rect>
+        <circle class="shadow" cx="24" cy="4" r="8" fill="black"></circle>
+      </mask>
+      <path
+        class="rays"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"
+      ></path>
+      <circle
+        class="disc"
+        cx="12"
+        cy="12"
+        r="5"
+        fill="currentColor"
+        mask="url(#moon-shadow)"
+      ></circle>
+    </svg>
+  </button>
+</theme-toggle>
+
+<script>
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const root = document.documentElement;
+
+      this.querySelector('button')?.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+        root.dataset.theme = nextTheme;
+
+        try {
+          localStorage.setItem('theme', nextTheme);
+        } catch {
+          // Storage is blocked: the choice lasts until the page is reloaded.
+        }
+      });
+    }
+  }
+
+  customElements.define('theme-toggle', ThemeToggle);
+</script>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .shadow,
+  .disc,
+  .rays {
+    transform-origin: 12px 12px;
+    transition:
+      transform 0.5s ease,
+      opacity 0.3s ease;
+  }
+
+  :global([data-theme='dark']) .shadow {
+    transform: translate(-5px, 3px);
+  }
+
+  :global([data-theme='dark']) .disc {
+    transform: scale(1.7);
+  }
+
+  :global([data-theme='dark']) .rays {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shadow,
+    .disc,
+    .rays {
+      transition: none;
+    }
+  }
+</style>
