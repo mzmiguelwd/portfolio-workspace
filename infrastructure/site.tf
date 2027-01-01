@@ -51,7 +51,7 @@ resource "aws_cloudfront_origin_access_control" "site" {
 resource "aws_cloudfront_function" "page_address" {
   name    = "portfolio-page-address"
   runtime = "cloudfront-js-2.0"
-  comment = "Finds the index.html file of each page"
+  comment = "Sends www to the main address and finds the file of each page"
   code    = file("${path.module}/functions/page-address.js")
 }
 
@@ -70,6 +70,7 @@ resource "aws_cloudfront_distribution" "site" {
   is_ipv6_enabled     = true
   http_version        = "http2and3"
   default_root_object = "index.html"
+  aliases             = ["mzmiguel.com", "www.mzmiguel.com"]
 
   origin {
     origin_id                = "site-bucket"
@@ -106,13 +107,14 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  # Temporary: the certificate of mzmiguel.com comes in a later change.
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate_validation.site.certificate_arn
+    minimum_protocol_version = "TLSv1.2_2021"
+    ssl_support_method       = "sni-only"
   }
 }
 
 output "site_address" {
-  description = "Temporary address of the site, before it uses mzmiguel.com."
+  description = "CloudFront address of the site. The DNS records point to it."
   value       = "https://${aws_cloudfront_distribution.site.domain_name}"
 }
