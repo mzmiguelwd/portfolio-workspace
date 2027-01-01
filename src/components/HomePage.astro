@@ -25,10 +25,12 @@ const visuals = {
   server: ServerRelease,
   underwater: UnderwaterScene,
   'space-uv': StudyRoom,
+  site: null, // This site has its own page, but not a tab.
 };
 const projects = (
   await getCollection('projects', ({ id }) => id.startsWith(`${locale}/`))
 ).sort((a, b) => a.data.order - b.data.order);
+const tabs = projects.filter(({ data }) => visuals[data.visual]);
 ---
 
 <BaseLayout
@@ -56,12 +58,12 @@ const projects = (
 
   <ProjectTabs
     label={text.projects}
-    projects={projects.map(({ data }) => ({
+    projects={tabs.map(({ data }) => ({
       id: data.visual,
       name: data.name,
     }))}
   >
-    {projects.map(({ data }) => {
+    {tabs.map(({ data }) => {
       const Visual = visuals[data.visual];
 
       return (
@@ -75,7 +77,7 @@ const projects = (
             </a>
           )}
 
-          <Visual locale={locale} />
+          {Visual && <Visual locale={locale} />}
         </ProjectPanel>
       );
     })}

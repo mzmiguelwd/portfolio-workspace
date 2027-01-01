@@ -1,0 +1,77 @@
+---
+name: This site
+order: 5
+visual: site
+summary: 'The portfolio you are reading, in two languages. A merged pull request publishes it on AWS.'
+role: 'I made the product and design decisions, tested every change and deployed it. I used AI to write and review the code.'
+skills:
+  frontend: 'A fast site in two languages and two themes, with less than 2 KB of JavaScript on the home page.'
+  testing: 'Tests that open every page in a browser before it is published.'
+  devops: 'A pipeline that publishes to AWS without saved keys.'
+  infrastructure: 'Storage, delivery and certificate on AWS, described with Terraform.'
+details:
+  status: 'Live since January 2027, with an external monitor that checks it every five minutes.'
+  technologies:
+    [Astro, TypeScript, AWS, Terraform, GitHub Actions, Playwright, Vitest]
+  code: https://github.com/mzmiguelwd/portfolio-workspace
+---
+
+import PublishFlow from '../../../components/PublishFlow.astro';
+
+## How a change reaches you
+
+<PublishFlow locale="en" />
+
+1. When I merge a change, GitHub Actions checks it, builds the site and uploads the files to S3. That storage is private.
+2. CloudFront is the only service that can read those files. It keeps copies close to each visitor.
+3. You receive the page over HTTPS.
+
+The pipeline finishes only when the live site says that it has the new version.
+
+## Three technical decisions
+
+### It doesn't live on my own server
+
+I already had a server with Kubernetes, and putting the site there would have added nothing to the bill. But I use that server to learn, so I change it often. A mistake there could also take down the page where a company is reading about me.
+
+**I chose AWS,** with the files in S3 and CloudFront in front of them. Terraform describes those resources in code, so I can read each change before I apply it. The pipeline asks for a temporary permission each time, so there is no AWS key to steal or renew.
+
+**What it cost.** There are more parts to learn and configure. I also apply the changes to AWS by hand, because the pipeline would need much broader permissions to do it. And the account can generate charges: an alert warns me at one dollar a month, but it doesn't stop the spending.
+
+### Astro instead of React
+
+I know React and I use it in Naticake, where the screen changes with every order. Here, almost everything is text that people only read.
+
+**I chose Astro.** The pages are built before they are published, so they arrive ready to read. The home page sends less than 2 KB of JavaScript.
+
+**What it cost.** What React does automatically, here is done by hand. In the project tabs, for example, my code decides which panel is visible.
+
+### Each language has its own address
+
+Changing the text in the browser was simpler. But then a shared link would always open in the same language.
+
+**I chose one page per language.** I can send a link in Spanish, and search engines find both versions.
+
+**What it cost.** I have to write and update every text twice.
+
+## The error that appeared only sometimes
+
+When you change the language, the site keeps you in the same paragraph. But sometimes it jumped to another section.
+
+**The cause.** Two things were moving the page. My code restored the paragraph and, when the address had a `#`, the browser could scroll again after that. It depended on which one finished last.
+
+**The fix.** The site hides the `#` while the page loads and puts it back at the end.
+
+**What I learned.** All the checks had passed, because none of them opened the site. Now a real browser does it before each release, and one of its tests repeats this case.
+
+## How I know it works
+
+Before each release, a browser opens every page in both languages and both themes. It looks for errors, broken links and accessibility problems, and it uses the tabs, the menu and the skills map.
+
+On January 1, 2027, Google's tool gave the home page 100 out of 100 on mobile in performance, accessibility, best practices and SEO. It is a test in a controlled environment. I don't have data from real visitors yet.
+
+## What I would improve
+
+1. **Test in more browsers.** The tests only use Chromium, so they can miss an error that appears only in Firefox or Safari.
+2. **See the changes to AWS in each pull request.** Today I read them on my computer. The pipeline could show them without having permission to apply them.
+3. **Know how fast it is for real visitors,** without following them or storing personal data.

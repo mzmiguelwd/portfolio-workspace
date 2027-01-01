@@ -8,7 +8,7 @@ const projects = defineCollection({
   schema: z.object({
     name: z.string(),
     order: z.number(),
-    visual: z.enum(['naticake', 'server', 'underwater', 'space-uv']),
+    visual: z.enum(['naticake', 'server', 'underwater', 'space-uv', 'site']),
     summary: z.string(),
     role: z.string(),
     // What each project proves about a skill.

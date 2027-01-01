@@ -1,0 +1,98 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const text = messages[Astro.props.locale];
+const parts = [
+  { x: 0, y: 0, name: 'GitHub Actions', tool: text.publishes },
+  { x: 260, y: 0, name: 'S3', tool: text.stores },
+  { x: 260, y: 170, name: 'CloudFront', tool: text.delivers },
+  { x: 0, y: 170, name: text.you, tool: text.reads },
+];
+const steps = [
+  { x: 200, y: 40, label: 1 },
+  { x: 330, y: 125, label: 2 },
+  { x: 200, y: 210, label: 3 },
+];
+---
+
+<svg viewBox="-2 -2 404 254" role="img" aria-label={text.publishAlt}>
+  <defs>
+    <marker
+      id="publish-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0 0 L10 5 L0 10Z" fill="currentColor"></path>
+    </marker>
+  </defs>
+
+  <path class="arrow" d="M142 40 H258"></path>
+  <path class="arrow" d="M330 82 V168"></path>
+  <path class="arrow" d="M258 210 H142"></path>
+
+  {parts.map(({ x, y, name, tool }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="140" height="80" rx="6" />
+      <text class="name" x="70" y="36">
+        {name}
+      </text>
+      <text x="70" y="60">
+        {tool}
+      </text>
+    </g>
+  ))}
+
+  {steps.map(({ x, y, label }) => (
+    <g class="step" transform={`translate(${x} ${y})`}>
+      <circle r="14" />
+      <text y="6">{label}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 35rem;
+    margin-top: var(--space-l);
+    font-size: 17px;
+  }
+
+  rect {
+    fill: var(--color-panel-site);
+  }
+
+  text {
+    fill: currentColor;
+    text-anchor: middle;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    marker-end: url('#publish-arrow');
+  }
+
+  .step circle {
+    fill: var(--color-text);
+  }
+
+  .step text {
+    fill: var(--color-page);
+    font-weight: 600;
+  }
+</style>
