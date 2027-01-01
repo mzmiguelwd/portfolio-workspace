@@ -1,0 +1,102 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const text = messages[Astro.props.locale];
+const parts = [
+  { x: 0, y: 0, name: text.counter, tool: 'React' },
+  { x: 260, y: 0, name: 'API', tool: 'Express' },
+  { x: 260, y: 210, name: 'PostgreSQL', tool: 'Prisma' },
+  { x: 0, y: 210, name: text.kitchen, tool: 'React' },
+];
+const steps = [
+  { x: 200, y: 40 },
+  { x: 330, y: 145 },
+  { x: 200, y: 145 },
+];
+---
+
+<svg viewBox="-2 -2 404 294" role="img" aria-label={text.flowAlt}>
+  <defs>
+    <marker
+      id="arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0 0 L10 5 L0 10Z" fill="currentColor"></path>
+    </marker>
+  </defs>
+
+  <path class="arrow" d="M140 40 H258"></path>
+  <path class="arrow" d="M330 80 V208"></path>
+  <path class="arrow live" d="M262 82 L142 208"></path>
+
+  {parts.map(({ x, y, name, tool }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="140" height="80" rx="6" />
+      <text class="name" x="70" y="36">
+        {name}
+      </text>
+      <text x="70" y="60">
+        {tool}
+      </text>
+    </g>
+  ))}
+
+  {steps.map(({ x, y }, index) => (
+    <g class="step" transform={`translate(${x} ${y})`}>
+      <circle r="14" />
+      <text y="6">{index + 1}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 35rem;
+    margin-top: var(--space-l);
+    font-size: 17px;
+  }
+
+  rect {
+    fill: var(--color-panel-naticake);
+  }
+
+  text {
+    fill: currentColor;
+    text-anchor: middle;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    marker-end: url('#arrow');
+  }
+
+  .live {
+    stroke-dasharray: 6 5;
+  }
+
+  .step circle {
+    fill: var(--color-text);
+  }
+
+  .step text {
+    fill: var(--color-page);
+    font-weight: 600;
+  }
+</style>
