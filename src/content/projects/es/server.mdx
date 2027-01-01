@@ -1,0 +1,54 @@
+---
+name: Mi propio servidor
+order: 2
+visual: server
+summary: 'El servidor donde publico mis propias apps, con Kubernetes, ArgoCD y despliegues blue/green.'
+role: 'Lo configuro y lo mantengo yo: accesos, firewall, certificados, versiones nuevas e informes de incidentes.'
+details:
+  status: 'Funciona en un servidor que alquilo en Hetzner. Aloja una app que todavía estoy construyendo, así que aún no tiene usuarios reales.'
+  technologies: [Ubuntu, K3s, ArgoCD, Argo Rollouts, Traefik, cert-manager]
+---
+
+import ServerRelease from '../../../components/ServerRelease.astro';
+
+## Por qué tengo mi propio servidor
+
+Servicios como Render pueden publicar una app por mí, y en Naticake uso uno de ellos. Pero quería entender qué pasa por debajo: accesos, red, certificados y despliegues.
+
+**Lo que cuesta.** Si algo falla, nadie más lo va a arreglar. Ya me pasó, y es la mejor lección de este proyecto.
+
+## El día que la app no volvió
+
+**Qué pasó.** Reinicié el servidor para actualizarlo. El servidor volvió sin problemas, pero las cuatro copias de mi app no arrancaron.
+
+**Cómo encontré la causa.** Los registros mostraban que GitHub rechazaba la descarga de la imagen de la app: el token que daba acceso ya no era válido. La imagen ya estaba en el servidor, pero Kubernetes estaba configurado para consultar a GitHub cada vez que arrancaba una copia.
+
+**Qué cambié.** Creé un token nuevo, solo de lectura, y la app volvió en unos 25 minutos. Después cambié la configuración para que el servidor use la imagen que ya tiene.
+
+**Lo que cuesta ese cambio.** Si publicara algo nuevo con el mismo número de versión, el servidor seguiría mostrando lo anterior. Por eso nunca reutilizo un número.
+
+**Lo que aprendí.** La app llevaba tres meses funcionando y nadie había notado el problema. Que algo funcione hace mucho tiempo no garantiza que pueda volver a arrancar.
+
+## Cómo llega una versión nueva a los visitantes
+
+1. Publico una versión en GitHub, y el pipeline construye su imagen.
+2. Cambio el número de versión en el repositorio de infraestructura.
+3. ArgoCD ve el cambio en Git y lo aplica en el servidor. No instalo nada a mano.
+4. La versión nueva arranca junto a la anterior, y la pruebo en otra dirección.
+5. Cuando la apruebo, los visitantes pasan a la versión nueva.
+
+Prueba aquí el último paso:
+
+<ServerRelease locale="es" />
+
+## Cómo está protegido
+
+- El firewall solo deja pasar el tráfico web y mi propio acceso. Los controles de Kubernetes no se alcanzan desde internet.
+- Solo puedo entrar con una llave. Las contraseñas están desactivadas.
+- Los certificados del sitio se renuevan solos.
+
+## Qué mejoraría
+
+1. **Respaldos.** Necesito una copia del servidor y una forma probada de restaurarla antes de alojar algo con usuarios reales.
+2. **Comprobar la salud de la app.** Kubernetes sabe que la app arrancó, pero no si ya está lista para responder.
+3. **Alertas.** Quiero saber cuándo está por vencer un token, antes de que cause otro incidente.
