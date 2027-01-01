@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/miguel-zuluaga.jpg';
+import { messages, type Locale } from '../i18n/messages';
+import ExternalLink from './ExternalLink.astro';
+import LightText from './LightText.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+---
+
+<footer id="contact">
+  <div class="container">
+    <div class="invitation">
+      <LightText>
+        <h2>
+          <span class="lit">{text.contactTitle}</span>
+        </h2>
+      </LightText>
+      <Image src={photo} alt="Miguel Zuluaga" width={464} />
+    </div>
+
+    <ul>
+      <li>
+        <a href="mailto:mzmiguel.wd@gmail.com">{text.email}</a>
+      </li>
+      <li>
+        <ExternalLink
+          href="https://www.linkedin.com/in/mzmiguelwd/"
+          locale={locale}
+        >
+          LinkedIn
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href="https://github.com/mzmiguelwd" locale={locale}>
+          GitHub
+        </ExternalLink>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  /* Always dark: the colors use their dark value in both themes. */
+  footer {
+    color-scheme: dark;
+    padding-block: clamp(3.5rem, 8vw, 6rem) 3.5rem;
+    background: var(--color-panel-naticake);
+    color: var(--color-text);
+  }
+
+  .invitation {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem 4rem;
+  }
+
+  h2 {
+    max-width: 10em;
+    font-size: var(--text-page-title);
+  }
+
+  img {
+    flex: none;
+    width: clamp(8.5rem, 19vw, 14.5rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    font-size: var(--text-lead);
+    list-style: none;
+  }
+
+  li > :global(a) {
+    display: block;
+    padding-block: 0.5rem;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 47rem) {
+    .invitation {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+
+    ul {
+      margin-top: 2rem;
+    }
+  }
+</style>
