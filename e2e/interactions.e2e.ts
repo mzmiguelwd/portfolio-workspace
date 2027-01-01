@@ -54,6 +54,22 @@ test('each tab shows only its project', async ({ page }) => {
   await expect(page.locator('#naticake')).toBeHidden();
 });
 
+test('the small version of the site changes its language and theme', async ({
+  page,
+}) => {
+  const preview = page.locator('#site .window');
+
+  await page.goto('/#site');
+  await expect(preview).toContainText('I build software');
+
+  await page.locator('#site').getByLabel('Español').check();
+  await expect(preview.getByText('Construyo software')).toBeVisible();
+  await expect(preview.getByText('I build software')).toBeHidden();
+
+  await page.locator('#site').getByLabel('Dark').check();
+  await expect(preview).toHaveCSS('color-scheme', 'dark');
+});
+
 test('choosing a skill shows where I used it', async ({ page }) => {
   const proof = page.locator('#skills p[data-skill="testing"]').first();
 
