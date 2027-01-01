@@ -2,6 +2,7 @@
 import { messages, type Locale } from '../i18n/messages';
 import { getLocalePaths } from '../i18n/paths';
 import LanguageSwitch from './LanguageSwitch.astro';
+import SiteMenu from './SiteMenu.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -15,6 +16,7 @@ const homePath = getLocalePaths('/')[locale];
 <header>
   <div class="bar container">
     <a href={homePath}>Miguel Zuluaga</a>
+    <SiteMenu locale={locale} />
     <div class="actions">
       <LanguageSwitch locale={locale} />
       <ThemeToggle label={messages[locale].switchTheme} />
@@ -39,9 +41,9 @@ const homePath = getLocalePaths('/')[locale];
     padding-block: var(--space-s);
   }
 
-  a {
+  .bar > a {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -49,5 +51,22 @@ const homePath = getLocalePaths('/')[locale];
   .actions {
     display: flex;
     align-items: center;
+  }
+
+  /* Wide screens: separate the sections from the settings. */
+  @media (min-width: 54.01rem) {
+    .actions::before {
+      width: 1px;
+      height: 1.25rem;
+      margin-right: 0.5rem;
+      background: var(--color-text-muted);
+      content: '';
+    }
+  }
+
+  @media (max-width: 54rem) {
+    .actions {
+      margin-left: auto;
+    }
   }
 </style>
