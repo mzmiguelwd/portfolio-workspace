@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import PageMetadata from '../components/PageMetadata.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import type { Locale } from '../i18n/messages';
@@ -19,9 +20,10 @@ const { title, description, locale } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
+    <PageMetadata title={title} description={description} locale={locale} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-body" preload />
 
@@ -42,7 +44,14 @@ const { title, description, locale } = Astro.props;
       }
     </script>
 
-    <title>{title}</title>
+    {/* Without JavaScript, the theme button would do nothing. */}
+    <noscript>
+      <style is:inline>
+        theme-toggle {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <SiteHeader locale={locale} />

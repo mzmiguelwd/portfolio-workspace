@@ -170,7 +170,6 @@ const en = {
   },
 
   contactTitle: "Hiring a junior developer? I'd like to talk.",
-  email: 'Email',
   newTab: 'opens in a new tab',
 };
 
@@ -347,7 +346,6 @@ const es: typeof en = {
   },
 
   contactTitle: '¿Buscas un desarrollador junior? Me gustaría hablar contigo.',
-  email: 'Correo',
   newTab: 'se abre en otra pestaña',
 };
 

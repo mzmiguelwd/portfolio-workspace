@@ -1,0 +1,40 @@
+---
+import shareImageEn from '../assets/share/en.png';
+import shareImageEs from '../assets/share/es.png';
+import type { Locale } from '../i18n/messages';
+import { getLocalePaths } from '../i18n/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+}
+
+const { title, description, locale } = Astro.props;
+const paths = getLocalePaths(Astro.url.pathname);
+
+// Other sites read these addresses, so they need the full domain.
+const getFullAddress = (path: string) => new URL(path, Astro.site).href;
+const address = getFullAddress(paths[locale]);
+const shareImage = { en: shareImageEn, es: shareImageEs }[locale];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+
+{/* The same page in each language, for search engines. */}
+<link rel="canonical" href={address} />
+<link rel="alternate" hreflang="en" href={getFullAddress(paths.en)} />
+<link rel="alternate" hreflang="es" href={getFullAddress(paths.es)} />
+<link rel="alternate" hreflang="x-default" href={getFullAddress(paths.en)} />
+
+{/* The card that LinkedIn, WhatsApp and others show for a shared link. */}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Miguel Zuluaga" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={address} />
+<meta property="og:image" content={getFullAddress(shareImage.src)} />
+<meta property="og:image:width" content={String(shareImage.width)} />
+<meta property="og:image:height" content={String(shareImage.height)} />
+<meta name="twitter:card" content="summary_large_image" />
