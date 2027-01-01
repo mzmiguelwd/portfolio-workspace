@@ -10,6 +10,8 @@ details:
   code: https://github.com/mzmiguelwd/naticake-workspace
 ---
 
+import OrderFlow from '../../../components/OrderFlow.astro';
+
 ## The problem
 
 The owner took her orders on WhatsApp. At the end of each day, she counted the sales by hand and copied them into Excel to know how much she had sold, and of what.
@@ -43,3 +45,13 @@ Customers already ordered on WhatsApp, so I wanted a bot that could take those o
 **What it cost.** The bot is built and tested, but it is not in use. Turning it on needed another phone line, or changes to the number her customers already know, and the benefit did not justify it yet.
 
 **What I learned.** This was also our final university project, and we wanted to show these integrations. In a normal project, I would compare the real benefit with the cost before building.
+
+## How an order travels
+
+<OrderFlow locale="en" />
+
+1. The counter sends the products and quantities, but never the price.
+2. The API reads the current prices, calculates the total and saves the order.
+3. Only after the order is saved, the API tells the kitchen screen.
+
+The order of the last two steps matters. If the API told the kitchen first and saving failed, the team would prepare an order that does not exist.
