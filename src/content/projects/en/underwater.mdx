@@ -1,0 +1,57 @@
+---
+name: Underwater object detection
+order: 3
+visual: underwater
+summary: 'Research on detecting objects in dark, blurry underwater photos. Does enhancing the image first help the detector?'
+role: 'University research guided by a professor, who proposed the topic and reviewed the results with me. I trained and tested 9 models and, on average, enhancing the images did not improve the results.'
+details:
+  status: 'The study is finished. The report and the code are on GitHub.'
+  technologies: [Python, Ultralytics, OpenCV, Google Colab]
+  code: https://github.com/mzmiguelwd/univalle-underwater-object-detection-research
+---
+
+## Why it is hard to see underwater
+
+Water changes the light, and the particles floating in it reflect part of that light back to the camera. This is called backscatter. The photos lose contrast, and the objects mix with the background.
+
+The usual idea is to clean the image first and then look for the objects. I wanted to know if that step really helps the detector.
+
+## How I compared the models
+
+I used RUOD, a public set of underwater photos with 10 kinds of objects, such as fish, jellyfish, corals and divers. I prepared four versions of the same photos:
+
+1. The original photos.
+2. Photos with CLAHE, which improves the contrast in small areas.
+3. CLAHE and a bilateral filter, which reduces noise but keeps the edges.
+4. CLAHE and a Gaussian filter, which reduces noise by softening the image.
+
+I trained two detectors, YOLOv8 and RT-DETR, with each version. I also trained the newer YOLO26 with the original photos. That makes nine models.
+
+To compare them fairly, they all used the same photos for training and trained for 50 rounds. I kept 20% of the photos aside and used them only for the final test.
+
+## What I found
+
+The score goes from 0 to 1 and measures how well the detector finds each object and marks its position.
+
+| Photos              | YOLOv8    | RT-DETR   |
+| ------------------- | --------- | --------- |
+| Original            | **0.629** | **0.641** |
+| CLAHE               | 0.622     | 0.638     |
+| CLAHE and bilateral | 0.622     | 0.638     |
+| CLAHE and Gaussian  | 0.623     | 0.640     |
+
+The original photos got the best average with both detectors. An image that looks better to us is not always better for the model.
+
+There were exceptions. With RT-DETR, the Gaussian version went from 0.661 to 0.679 on jellyfish.
+
+## What these results don't prove
+
+I trained each model only once, and the differences are small. Some of them could be chance. I can say that I didn't find an improvement, but not that enhancing images never helps.
+
+I also trained on the free version of Google Colab, which closes the session when you reach its limit. When that happened, I started a new training from the saved weights. That is not exactly the same as training without stopping.
+
+## What I would do differently
+
+1. **Save everything from the first day.** At the beginning I lost complete trainings because I only saved the results at the end.
+2. **Train each model several times.** That would show if a small difference is real or just chance.
+3. **Write down every setting.** I want anyone to be able to repeat the experiment and get the same result.
