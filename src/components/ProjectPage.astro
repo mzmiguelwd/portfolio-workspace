@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import { messages, type Locale } from '../i18n/messages';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   locale: Locale;
@@ -41,7 +42,9 @@ const text = messages[locale];
             <div>
               <dt>{text.code}</dt>
               <dd>
-                <a href={details.code}>{text.viewCode}</a>
+                <ExternalLink href={details.code} locale={locale}>
+                  {text.viewCode}
+                </ExternalLink>
               </dd>
             </div>
           )}

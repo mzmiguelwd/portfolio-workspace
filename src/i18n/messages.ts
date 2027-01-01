@@ -165,6 +165,10 @@ const en = {
     newVersion: 'Version 2',
     live: 'live',
   },
+
+  contactTitle: "Hiring a junior developer? I'd like to talk.",
+  email: 'Email',
+  newTab: 'opens in a new tab',
 };
 
 const es: typeof en = {
@@ -335,6 +339,10 @@ const es: typeof en = {
     newVersion: 'Versión 2',
     live: 'en línea',
   },
+
+  contactTitle: '¿Buscas un desarrollador junior? Me gustaría hablar contigo.',
+  email: 'Correo',
+  newTab: 'se abre en otra pestaña',
 };
 
 export const messages = { en, es };
