@@ -10,6 +10,7 @@ import ProjectTabs from './ProjectTabs.astro';
 import ServerRelease from './ServerRelease.astro';
 import SkillMap from './SkillMap.astro';
 import StudyRoom from './StudyRoom.astro';
+import Training from './Training.astro';
 import UnderwaterScene from './UnderwaterScene.astro';
 
 interface Props {
@@ -80,6 +81,8 @@ const projects = (
   </ProjectTabs>
 
   <SkillMap locale={locale} projects={projects} />
+
+  <Training locale={locale} />
 </BaseLayout>
 
 <style>

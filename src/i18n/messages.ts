@@ -75,6 +75,49 @@ const en = {
     machineLearning: 'Machine learning',
     product: 'Product',
   } satisfies Record<Skill, string>,
+
+  trainingTitle: 'Where I learned it',
+  trainingIntro:
+    'The training behind the projects, and where I put each part to work.',
+  training: 'Training',
+  learned: 'What I learned',
+  used: 'Where I used it',
+  courses: [
+    {
+      name: 'Technology in Software Development',
+      school: 'Universidad del Valle, coursework finished in December 2026',
+      learned:
+        'Software engineering, databases, and web and mobile development.',
+      used: 'Naticake, Space UV and my underwater research all started there.',
+    },
+    {
+      name: 'Decoding DevOps',
+      school: 'Udemy, 64 hours, August 2026',
+      learned:
+        'Building pipelines that test and deploy an app. I also practiced with AWS, Jenkins and Grafana during the course.',
+      used: 'The pipelines of Naticake and this site, and the releases on my own server.',
+    },
+    {
+      name: 'Docker & Kubernetes: The Practical Guide',
+      school: 'Udemy, 23.5 hours, March 2026',
+      learned:
+        'Packaging an app in containers and keeping it running with Kubernetes.',
+      used: 'My own server, where Kubernetes runs every app.',
+    },
+    {
+      name: 'React: The Complete Guide',
+      school: 'Udemy, 71.5 hours, February 2026',
+      learned:
+        'Building interfaces with components that share and update their data.',
+      used: 'The screens of Naticake and the study rooms of Space UV.',
+    },
+    {
+      name: '100 Days of Code: Web Development',
+      school: 'Udemy, 79.5 hours, May 2023',
+      learned: 'Building web pages with HTML, CSS and JavaScript.',
+      used: 'This site, which uses them without a framework in the browser.',
+    },
+  ],
 };
 
 const es: typeof en = {
@@ -155,6 +198,49 @@ const es: typeof en = {
     machineLearning: 'Machine learning',
     product: 'Producto',
   },
+
+  trainingTitle: 'Dónde lo aprendí',
+  trainingIntro:
+    'La formación detrás de los proyectos y dónde puse en práctica cada parte.',
+  training: 'Formación',
+  learned: 'Qué aprendí',
+  used: 'Dónde lo usé',
+  courses: [
+    {
+      name: 'Tecnología en Desarrollo de Software',
+      school: 'Universidad del Valle, materias terminadas en diciembre de 2026',
+      learned:
+        'Ingeniería de software, bases de datos y desarrollo web y móvil.',
+      used: 'Naticake, Space UV y mi investigación submarina empezaron allí.',
+    },
+    {
+      name: 'Decoding DevOps',
+      school: 'Udemy, 64 horas, agosto de 2026',
+      learned:
+        'Crear pipelines que prueban y despliegan una app. En el curso también practiqué con AWS, Jenkins y Grafana.',
+      used: 'Los pipelines de Naticake y de este sitio, y los despliegues en mi propio servidor.',
+    },
+    {
+      name: 'Docker & Kubernetes: The Practical Guide',
+      school: 'Udemy, 23,5 horas, marzo de 2026',
+      learned:
+        'Empaquetar una app en contenedores y mantenerla en marcha con Kubernetes.',
+      used: 'Mi propio servidor, donde Kubernetes ejecuta todas las apps.',
+    },
+    {
+      name: 'React: The Complete Guide',
+      school: 'Udemy, 71,5 horas, febrero de 2026',
+      learned:
+        'Crear interfaces con componentes que comparten y actualizan sus datos.',
+      used: 'Las pantallas de Naticake y las salas de estudio de Space UV.',
+    },
+    {
+      name: '100 Days of Code: Web Development',
+      school: 'Udemy, 79,5 horas, mayo de 2023',
+      learned: 'Crear páginas web con HTML, CSS y JavaScript.',
+      used: 'Este sitio, que los usa sin un framework en el navegador.',
+    },
+  ],
 };
 
 export const messages = { en, es };
