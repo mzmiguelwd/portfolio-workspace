@@ -8,13 +8,14 @@ interface Props {
   title: string;
   description: string;
   locale: Locale;
+  path: string;
 }
 
-const { title, description, locale } = Astro.props;
-const paths = getLocalePaths(Astro.url.pathname);
+const { title, description, locale, path } = Astro.props;
+const paths = getLocalePaths(path);
 
 // Other sites read these addresses, so they need the full domain.
-const getFullAddress = (path: string) => new URL(path, Astro.site).href;
+const getFullAddress = (address: string) => new URL(address, Astro.site).href;
 const address = getFullAddress(paths[locale]);
 const shareImage = { en: shareImageEn, es: shareImageEs }[locale];
 ---

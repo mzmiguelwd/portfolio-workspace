@@ -10,9 +10,11 @@ interface Props {
   title: string;
   description: string;
   locale: Locale;
+  /** The address used for the links to the other language. */
+  path?: string;
 }
 
-const { title, description, locale } = Astro.props;
+const { title, description, locale, path = Astro.url.pathname } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,7 +22,12 @@ const { title, description, locale } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <PageMetadata title={title} description={description} locale={locale} />
+    <PageMetadata
+      title={title}
+      description={description}
+      locale={locale}
+      path={path}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -54,7 +61,7 @@ const { title, description, locale } = Astro.props;
     </noscript>
   </head>
   <body>
-    <SiteHeader locale={locale} />
+    <SiteHeader locale={locale} path={path} />
     <main>
       <slot />
     </main>

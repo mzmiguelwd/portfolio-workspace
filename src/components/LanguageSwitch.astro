@@ -4,10 +4,11 @@ import { getLocalePaths } from '../i18n/paths';
 
 interface Props {
   locale: Locale;
+  path: string;
 }
 
-const { locale } = Astro.props;
-const paths = getLocalePaths(Astro.url.pathname);
+const { locale, path } = Astro.props;
+const paths = getLocalePaths(path);
 const languages = [
   { code: 'en', label: 'EN, English' },
   { code: 'es', label: 'ES, Español' },

@@ -7,9 +7,10 @@ import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
+  path: string;
 }
 
-const { locale } = Astro.props;
+const { locale, path } = Astro.props;
 const homePath = getLocalePaths('/')[locale];
 ---
 
@@ -18,7 +19,7 @@ const homePath = getLocalePaths('/')[locale];
     <a href={homePath}>Miguel Zuluaga</a>
     <SiteMenu locale={locale} />
     <div class="actions">
-      <LanguageSwitch locale={locale} />
+      <LanguageSwitch locale={locale} path={path} />
       <ThemeToggle label={messages[locale].switchTheme} />
     </div>
   </div>
