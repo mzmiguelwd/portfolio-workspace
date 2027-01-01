@@ -25,7 +25,9 @@ Merging a pull request publishes the site. The pipeline builds it once, uploads 
 
 - **Astro** builds the pages as static HTML and adds JavaScript only where a page needs it.
 - **TypeScript** finds type errors before the site is published.
-- **Vitest and Prettier** test the code and keep its format consistent.
+- **Vitest and Playwright** test the code and the built site, in a real browser.
+- **axe** looks for accessibility problems on every page.
+- **Prettier** keeps the format consistent.
 - **GitHub Actions** runs the checks and publishes the site, without stored AWS keys.
 - **Terraform** describes the AWS resources: S3, CloudFront, the certificate and the permissions of the pipeline.
 
@@ -49,6 +51,12 @@ npm run dev
 
 Then open `http://localhost:4321`.
 
+The browser tests need Chromium. Install it once, and again after updating Playwright:
+
+```sh
+npx playwright install chromium
+```
+
 ## Scripts
 
 | Command                | Action                                   |
@@ -58,6 +66,7 @@ Then open `http://localhost:4321`.
 | `npm run preview`      | Serves the last build locally            |
 | `npm run check`        | Checks the types                         |
 | `npm test`             | Runs the unit tests                      |
+| `npm run test:e2e`     | Tests the last build in a browser        |
 | `npm run format`       | Formats all the files                    |
 | `npm run format:check` | Checks the format without changing files |
 | `npm run verify`       | Runs all the checks and the build        |
@@ -70,6 +79,7 @@ Then open `http://localhost:4321`.
 | `src/i18n`             | The texts of the interface and the language routes |
 | `src/components`       | The parts of each page                             |
 | `infrastructure`       | The AWS resources, in Terraform                    |
+| `e2e`                  | The tests that open the built site                 |
 | `docs/adr`             | The technical decisions                            |
 
 ## Infrastructure
