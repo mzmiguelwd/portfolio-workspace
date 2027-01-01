@@ -10,6 +10,8 @@ details:
   code: https://github.com/mzmiguelwd/naticake-workspace
 ---
 
+import OrderFlow from '../../../components/OrderFlow.astro';
+
 ## El problema
 
 La dueña recibía los pedidos por WhatsApp. Al final de cada día contaba las ventas a mano y las pasaba a Excel para saber cuánto había vendido, y de qué.
@@ -43,3 +45,13 @@ Los clientes ya pedían por WhatsApp, así que quería un bot que recibiera esos
 **Lo que costó.** El bot está construido y probado, pero no está en uso. Activarlo exigía otra línea o cambios en el número que sus clientes ya conocen, y el beneficio todavía no lo justificaba.
 
 **Lo que aprendí.** También era nuestro proyecto de fin de carrera, y queríamos mostrar estas integraciones. En un proyecto normal, compararía el beneficio real con el costo antes de construir.
+
+## El recorrido de un pedido
+
+<OrderFlow locale="es" />
+
+1. La caja envía los productos y las cantidades, pero nunca el precio.
+2. La API lee los precios actuales, calcula el total y guarda el pedido.
+3. Solo cuando el pedido está guardado, la API avisa a la pantalla de la cocina.
+
+El orden de los dos últimos pasos importa. Si la API avisara primero y el guardado fallara, el equipo prepararía un pedido que no existe.

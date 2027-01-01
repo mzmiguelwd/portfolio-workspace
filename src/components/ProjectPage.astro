@@ -99,6 +99,14 @@ const text = messages[locale];
     line-height: 1.2;
   }
 
+  .story :global(ol) {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 38em;
+    margin: var(--space-l) 0 0;
+    padding-left: 1.5rem;
+  }
+
   .story :global(p) {
     max-width: 38em;
     margin-top: var(--space-m);

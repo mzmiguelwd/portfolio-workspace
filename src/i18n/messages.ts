@@ -48,6 +48,11 @@ const en = {
   technologies: 'Technologies',
   code: 'Code',
   viewCode: 'View it on GitHub',
+
+  flowAlt:
+    'Diagram: the counter sends an order to the API, the API saves it in PostgreSQL and then tells the kitchen',
+  counter: 'Counter',
+  kitchen: 'Kitchen',
 };
 
 const es: typeof en = {
@@ -103,6 +108,11 @@ const es: typeof en = {
   technologies: 'Tecnologías',
   code: 'Código',
   viewCode: 'Verlo en GitHub',
+
+  flowAlt:
+    'Diagrama: la caja envía un pedido a la API, la API lo guarda en PostgreSQL y luego avisa a la cocina',
+  counter: 'Caja',
+  kitchen: 'Cocina',
 };
 
 export const messages = { en, es };

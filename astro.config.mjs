@@ -1,8 +1,10 @@
 // @ts-check
+import mdx from '@astrojs/mdx';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  integrations: [mdx()],
   fonts: [
     {
       provider: fontProviders.local(),
