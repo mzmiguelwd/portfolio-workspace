@@ -14,19 +14,88 @@ const languages = [
 ] as const;
 ---
 
-<nav aria-label={messages[locale].language}>
-  {languages.map(({ code, label }) => (
-    <a
-      href={paths[code]}
-      lang={code}
-      hreflang={code}
-      aria-label={label}
-      aria-current={code === locale ? 'true' : undefined}
-    >
-      {code.toUpperCase()}
-    </a>
-  ))}
-</nav>
+<language-switch>
+  <nav aria-label={messages[locale].language}>
+    {languages.map(({ code, label }) => (
+      <a
+        href={paths[code]}
+        lang={code}
+        hreflang={code}
+        aria-label={label}
+        aria-current={code === locale ? 'true' : undefined}
+      >
+        {code.toUpperCase()}
+      </a>
+    ))}
+  </nav>
+</language-switch>
+
+<script>
+  const STORAGE_KEY = 'reading-position';
+  const HEADER_HEIGHT = 64;
+
+  // Both languages share the same template, so the same element is at the
+  // same position in the list, even if its text is longer.
+  const getBlocks = () => [...document.querySelectorAll('main *')];
+
+  function savePosition(path: string) {
+    const blocks = getBlocks();
+    const index = blocks.findIndex(
+      (block) => block.getBoundingClientRect().top >= HEADER_HEIGHT,
+    );
+
+    if (index === -1) return;
+
+    const top = blocks[index].getBoundingClientRect().top;
+
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ path, index, top }));
+  }
+
+  function readPosition() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
+
+      sessionStorage.removeItem(STORAGE_KEY);
+
+      return saved?.path === location.pathname ? saved : null;
+    } catch {
+      return null; // Storage is blocked.
+    }
+  }
+
+  const position = readPosition();
+
+  function restorePosition() {
+    const block = getBlocks()[position?.index];
+
+    if (block) scrollBy(0, block.getBoundingClientRect().top - position.top);
+  }
+
+  class LanguageSwitch extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', (event) => {
+        const link = (event.target as Element).closest('a');
+
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        link.hash = location.hash;
+
+        try {
+          savePosition(link.pathname);
+        } catch {
+          // Storage is blocked: the other language opens at the top.
+        }
+      });
+    }
+  }
+
+  customElements.define('language-switch', LanguageSwitch);
+
+  // Restore it before the page is painted, once the tabs are ready. Repeat it at
+  // the end, because the browser also scrolls when the address has a #.
+  document.addEventListener('DOMContentLoaded', restorePosition);
+  window.addEventListener('load', restorePosition);
+</script>
 
 <style>
   nav {
