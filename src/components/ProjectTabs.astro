@@ -21,6 +21,7 @@ const { label, projects } = Astro.props;
 <script>
   class ProjectTabs extends HTMLElement {
     connectedCallback() {
+      const nav = this.querySelector('nav');
       const links = [...this.querySelectorAll<HTMLAnchorElement>('nav a')];
       const panels = [...this.querySelectorAll<HTMLElement>('.panels > *')];
       const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,10 +39,14 @@ const { label, projects } = Astro.props;
         const linked = panels.find((panel) => `#${panel.id}` === location.hash);
 
         show((linked ?? panels[0]).id);
-        if (linked) this.scrollIntoView();
+        if (linked && nav) {
+          // Leave room for the tabs, because the browser scrolls to the panel.
+          linked.style.scrollMarginTop = `${nav.offsetHeight}px`;
+          linked.scrollIntoView();
+        }
       };
 
-      this.querySelector('nav')?.addEventListener('click', (event) => {
+      nav?.addEventListener('click', (event) => {
         const link = (event.target as Element).closest('a');
 
         // Let the browser handle "open in a new tab" and similar clicks.
