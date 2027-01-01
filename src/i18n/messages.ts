@@ -10,6 +10,11 @@ const en = {
     "I'm a full-stack developer from Cali, Colombia. I'm looking for my first full-time role and, in the meantime, I keep building.",
   language: 'Language',
   switchTheme: 'Switch theme',
+  theme: 'Theme',
+  lightTheme: 'Light',
+  darkTheme: 'Dark',
+  previewCaption:
+    'A small version of this site. Each language has its own address.',
   menu: 'Menu',
   processLabel: 'How I work',
   contactLabel: 'Contact',
@@ -196,6 +201,11 @@ const es: typeof en = {
     'Soy desarrollador full-stack de Cali, Colombia. Busco mi primera oportunidad a tiempo completo y, mientras llega, sigo construyendo.',
   language: 'Idioma',
   switchTheme: 'Cambiar tema',
+  theme: 'Tema',
+  lightTheme: 'Claro',
+  darkTheme: 'Oscuro',
+  previewCaption:
+    'Una versión pequeña de este sitio. Cada idioma tiene su propia dirección.',
   menu: 'Menú',
   processLabel: 'Cómo trabajo',
   contactLabel: 'Contacto',

@@ -1,0 +1,157 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const versions = [
+  { code: 'en', name: 'English', address: 'mzmiguel.com' },
+  { code: 'es', name: 'Español', address: 'mzmiguel.com/es' },
+] as const;
+const themes = [
+  { code: 'light', name: text.lightTheme },
+  { code: 'dark', name: text.darkTheme },
+];
+---
+
+<div class="preview">
+  <div class="window">
+    {versions.map(({ code, address }) => (
+      <div class={code} lang={code}>
+        <p class="address">{address}</p>
+        <p class="headline">
+          {messages[code].headlineStart} {messages[code].headlineEnd}
+        </p>
+      </div>
+    ))}
+    {/* The colors of the other projects. */}
+    <div class="projects" aria-hidden="true">
+      <span style="background: var(--color-panel-naticake)"></span>
+      <span style="background: var(--color-panel-server)"></span>
+      <span style="background: var(--color-panel-underwater)"></span>
+      <span style="background: var(--color-panel-space-uv)"></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <fieldset>
+      <legend>{text.language}</legend>
+      {versions.map(({ code, name }) => (
+        <label>
+          <input
+            type="radio"
+            name="preview-language"
+            value={code}
+            checked={code === locale}
+          />
+          <span lang={code}>{name}</span>
+        </label>
+      ))}
+    </fieldset>
+    <fieldset>
+      <legend>{text.theme}</legend>
+      {themes.map(({ code, name }, index) => (
+        <label>
+          <input
+            type="radio"
+            name="preview-theme"
+            value={code}
+            checked={index === 0}
+          />
+          {name}
+        </label>
+      ))}
+    </fieldset>
+  </div>
+  <p>{text.previewCaption}</p>
+</div>
+
+<style>
+  .preview {
+    display: grid;
+    gap: var(--space-l);
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  .window {
+    overflow: hidden;
+    color-scheme: light;
+    border-radius: 6px;
+    background: var(--color-page);
+    color: var(--color-text);
+    transition: background-color 0.3s;
+  }
+
+  .preview:has([value='dark']:checked) .window {
+    color-scheme: dark;
+  }
+
+  /* The address and the headline change together, as on the real site. */
+  .preview:has([value='en']:checked) .es,
+  .preview:has([value='es']:checked) .en {
+    display: none;
+  }
+
+  .address {
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* The same height in both languages, so nothing moves when it changes. */
+  .headline {
+    min-height: 2lh;
+    margin: 2.5rem 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 7vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: 3fr repeat(3, 1fr);
+    height: 5rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) 3rem;
+  }
+
+  fieldset {
+    display: flex;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+</style>
