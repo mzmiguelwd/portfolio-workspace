@@ -45,11 +45,16 @@ const languages = [
       (block) => block.getBoundingClientRect().top >= HEADER_HEIGHT,
     );
 
-    if (index === -1) return;
+    if (index === -1) return false;
 
     const top = blocks[index].getBoundingClientRect().top;
 
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ path, index, top }));
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ path, index, top, hash: location.hash }),
+    );
+
+    return true;
   }
 
   function readPosition() {
@@ -66,6 +71,14 @@ const languages = [
 
   const position = readPosition();
 
+  // The tabs need the #, but the browser also scrolls to it while the page
+  // loads. So the tabs read it here, and it is hidden until the page has loaded.
+  const setHash = (hash: string) => {
+    if (position?.hash) history.replaceState(null, '', position.path + hash);
+  };
+
+  setHash(position?.hash);
+
   function restorePosition() {
     const block = getBlocks()[position?.index];
 
@@ -79,13 +92,17 @@ const languages = [
 
         if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-        link.hash = location.hash;
+        // With a # in the link, the browser would scroll there and lose the
+        // position. Use it only when the position could not be saved.
+        let saved = false;
 
         try {
-          savePosition(link.pathname);
+          saved = savePosition(link.pathname);
         } catch {
-          // Storage is blocked: the other language opens at the top.
+          // Storage is blocked.
         }
+
+        link.hash = saved ? '' : location.hash;
       });
     }
   }
@@ -93,9 +110,15 @@ const languages = [
   customElements.define('language-switch', LanguageSwitch);
 
   // Restore it before the page is painted, once the tabs are ready. Repeat it at
-  // the end, because the browser also scrolls when the address has a #.
-  document.addEventListener('DOMContentLoaded', restorePosition);
-  window.addEventListener('load', restorePosition);
+  // the end, in case something changed its height while loading.
+  document.addEventListener('DOMContentLoaded', () => {
+    setHash('');
+    restorePosition();
+  });
+  window.addEventListener('load', () => {
+    restorePosition();
+    setTimeout(() => setHash(position?.hash));
+  });
 </script>
 
 <style>
