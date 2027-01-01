@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { skills } from './skills';
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
@@ -10,6 +11,8 @@ const projects = defineCollection({
     visual: z.enum(['naticake', 'server', 'underwater', 'space-uv']),
     summary: z.string(),
     role: z.string(),
+    // What each project proves about a skill.
+    skills: z.partialRecord(z.enum(skills), z.string()),
     // Only the projects with details have their own page.
     details: z
       .object({
