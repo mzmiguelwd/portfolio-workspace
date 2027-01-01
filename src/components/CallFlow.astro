@@ -1,0 +1,102 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const text = messages[Astro.props.locale];
+const parts = [
+  { x: 130, y: 0, name: text.server, tool: 'Socket.IO' },
+  { x: 0, y: 210, name: text.browserA, tool: 'WebRTC' },
+  { x: 260, y: 210, name: text.browserB, tool: 'WebRTC' },
+];
+const steps = [
+  { x: 110, y: 145, label: 1 },
+  { x: 290, y: 145, label: 1 },
+  { x: 200, y: 250, label: 2 },
+];
+---
+
+<svg viewBox="-2 -2 404 294" role="img" aria-label={text.callAlt}>
+  <defs>
+    <marker
+      id="call-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10Z" fill="currentColor"></path>
+    </marker>
+  </defs>
+
+  <path class="arrow signal" d="M148 82 L72 208"></path>
+  <path class="arrow signal" d="M252 82 L328 208"></path>
+  <path class="arrow" d="M142 250 H258"></path>
+
+  {parts.map(({ x, y, name, tool }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width="140" height="80" rx="6" />
+      <text class="name" x="70" y="36">
+        {name}
+      </text>
+      <text x="70" y="60">
+        {tool}
+      </text>
+    </g>
+  ))}
+
+  {steps.map(({ x, y, label }) => (
+    <g class="step" transform={`translate(${x} ${y})`}>
+      <circle r="14" />
+      <text y="6">{label}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 35rem;
+    margin-top: var(--space-l);
+    font-size: 17px;
+  }
+
+  rect {
+    fill: var(--color-panel-space-uv);
+  }
+
+  text {
+    fill: currentColor;
+    text-anchor: middle;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    marker-start: url('#call-arrow');
+    marker-end: url('#call-arrow');
+  }
+
+  .signal {
+    stroke-dasharray: 6 5;
+  }
+
+  .step circle {
+    fill: var(--color-text);
+  }
+
+  .step text {
+    fill: var(--color-page);
+    font-weight: 600;
+  }
+</style>

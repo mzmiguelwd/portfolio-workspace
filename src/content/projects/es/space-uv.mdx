@@ -1,0 +1,55 @@
+---
+name: Space UV
+order: 4
+visual: space-uv
+summary: 'Salas de estudio en línea con videollamada, chat y pantalla compartida, hechas para estudiantes.'
+role: 'Proyecto universitario en un equipo de cinco. Construí la mayor parte del servidor en tiempo real y de las conexiones de video. Hoy no está en línea, y planeo mejorarlo.'
+details:
+  status: 'No está en línea por ahora. Planeo mejorarlo y volver a publicarlo.'
+  technologies:
+    [React, TypeScript, WebRTC, Socket.IO, Express, Firebase, Tailwind CSS]
+  code: https://github.com/mzmiguelwd/univalle-proyecto-integrador-I-space-uv
+---
+
+import CallFlow from '../../../components/CallFlow.astro';
+
+## Cómo se ven dos estudiantes
+
+<CallFlow locale="es" />
+
+1. Los dos navegadores se conectan al servidor, que les dice quién está en la sala y los ayuda a encontrarse.
+2. Después, el video y el sonido normalmente van directo de un navegador al otro.
+
+El servidor es como alguien que presenta a dos personas y luego las deja conversar. No transporta el video, así que puede ser pequeño y económico.
+
+## Dos decisiones técnicas
+
+### La cámara y la pantalla usan conexiones separadas
+
+Un estudiante necesitaba compartir su pantalla sin desaparecer de la llamada. Con un solo video, la pantalla ocuparía el lugar de la cara.
+
+**Elegimos dos conexiones.** Una lleva la cámara y el micrófono, y la otra solo la pantalla. Empezar o dejar de compartir nunca toca la primera.
+
+**Lo que costó.** Hay el doble de conexiones que abrir, cerrar y limpiar cuando alguien se va, y cada una consume más internet.
+
+### El servidor recuerda quién tiene la cámara encendida
+
+Si alguien llegaba tarde, su navegador no sabía quién tenía la cámara encendida ni quién compartía pantalla, porque esos avisos ya se habían enviado.
+
+**Elegimos guardar ese estado en el servidor.** Cuando un estudiante entra, el servidor le envía la lista de quienes están en la sala y qué tiene activado cada uno.
+
+**Lo que costó.** El estado vive en la memoria de un solo servidor. Si se reinicia, las salas se pierden.
+
+## Qué no hace bien
+
+Cada navegador envía su video a todas las demás personas. En una sala de cuatro, cada uno envía tres copias. Funciona para grupos pequeños, pero una clase completa necesitaría un servidor que reciba cada video una vez y lo reparta.
+
+## El equipo
+
+Éramos cinco estudiantes. Yo trabajé sobre todo en el servidor en tiempo real, las conexiones de video y la sala. Mis compañeros hicieron la primera versión de la pantalla compartida, el chat, las cuentas y buena parte del diseño, y también corrigieron problemas de audio y video. Después, yo reorganicé las llamadas en las dos conexiones que describo arriba.
+
+## Qué mejoraría
+
+1. **Controlar quién entra y quién manda.** Hoy el servidor confía en cualquiera que se conecte y no comprueba que solo el anfitrión pueda cerrar una sala. Verificaría cada cuenta y agregaría salas privadas, donde el anfitrión admite a cada persona.
+2. **Agregar pruebas.** El proyecto no tiene, así que hay que revisar cada cambio a mano.
+3. **Volver a publicarlo,** cuando las dos primeras estén listas.

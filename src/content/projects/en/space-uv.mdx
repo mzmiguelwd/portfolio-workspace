@@ -1,0 +1,55 @@
+---
+name: Space UV
+order: 4
+visual: space-uv
+summary: 'Online study rooms with video calls, chat and screen sharing, built for students.'
+role: 'University project in a team of five. I built most of the real-time server and the video connections. It is not online right now, and I plan to improve it.'
+details:
+  status: 'Not online right now. I plan to improve it and publish it again.'
+  technologies:
+    [React, TypeScript, WebRTC, Socket.IO, Express, Firebase, Tailwind CSS]
+  code: https://github.com/mzmiguelwd/univalle-proyecto-integrador-I-space-uv
+---
+
+import CallFlow from '../../../components/CallFlow.astro';
+
+## How two students see each other
+
+<CallFlow locale="en" />
+
+1. Both browsers connect to the server, which tells them who is in the room and helps them find each other.
+2. After that, the video and the sound normally go straight from one browser to the other.
+
+The server works like someone who introduces two people and then leaves them to talk. It doesn't carry the video, so it can be small and cheap.
+
+## Two technical decisions
+
+### The camera and the screen use separate connections
+
+A student needed to share the screen without disappearing from the call. With a single video, the screen would take the place of the face.
+
+**We chose two connections.** One carries the camera and the microphone, and the other only the screen. Starting or stopping the screen never touches the first one.
+
+**What it cost.** There are twice as many connections to open, close and clean up when somebody leaves, and each one uses more internet.
+
+### The server remembers who has the camera on
+
+If someone joined late, their browser didn't know who had the camera on or who was sharing the screen, because those messages had already been sent.
+
+**We chose to keep that state on the server.** When a student enters, the server sends them a list of the people in the room and what each one has turned on.
+
+**What it cost.** The state lives in the memory of one server. If it restarts, the rooms are lost.
+
+## What it can't do well
+
+Each browser sends its video to every other person. In a room of four, each one sends three copies. It works for small groups, but a full class would need a server that receives each video once and shares it.
+
+## The team
+
+We were five students. I worked mainly on the real-time server, the video connections and the room. My teammates built the first version of the screen sharing, the chat, the accounts and a large part of the design, and they also fixed audio and video problems. Later, I reorganized the calls into the two connections described above.
+
+## What I would improve
+
+1. **Control who enters and who is in charge.** Today, the server trusts anyone who connects and doesn't check that only the host can close a room. I would verify each account and add private rooms, where the host lets people in.
+2. **Add tests.** The project has none, so every change has to be checked by hand.
+3. **Publish it again,** once the first two are ready.
