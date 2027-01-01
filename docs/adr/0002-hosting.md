@@ -31,7 +31,7 @@ My own server keeps the applications that need running processes.
 
 ### Why I chose it
 
-The portfolio must not depend on the server where I practice. These files don't need a running process, so keeping one only for them would add work without a benefit. It also gives me real experience with AWS and Terraform, which I had only used in a course.
+The portfolio must not depend on the server where I practice. These files don't need a running process, so keeping one only for them would add work without a benefit. It also gives me real experience with AWS and Terraform, which I had only studied in a course.
 
 ## Consequences
 
@@ -46,4 +46,4 @@ The portfolio must not depend on the server where I practice. These files don't 
 - I apply the Terraform changes by hand. The pipeline would need much broader permissions to do it.
 - The DNS records are also changed by hand, and Terraform can't check them.
 - The account can generate charges. A monthly budget of 1 USD sends me an email, but it doesn't stop the spending.
-- There is no external monitor yet. If the site fails between deployments, nobody tells me.
+- An external monitor checks the site every five minutes, so a short failure can pass unnoticed.

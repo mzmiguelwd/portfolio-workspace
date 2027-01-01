@@ -61,4 +61,8 @@ This site is mostly static content: text, images and a few interactive demos. As
 - Lighthouse scores 95 or more in performance and accessibility on mobile.
 - The home page sends less than 50 KB of compressed JavaScript.
 
-These are targets, not results.
+These were the targets. The results on the published site, on 2027-01-01:
+
+- The case studies can be read with JavaScript turned off.
+- Lighthouse gives 100 in performance and accessibility on mobile.
+- The home page sends 1.3 KB of compressed JavaScript.
