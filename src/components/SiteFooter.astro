@@ -9,6 +9,8 @@ interface Props {
   locale: Locale;
 }
 
+const EMAIL = 'mzmiguel.wd@gmail.com';
+
 const { locale } = Astro.props;
 const text = messages[locale];
 ---
@@ -25,8 +27,9 @@ const text = messages[locale];
     </div>
 
     <ul>
+      {/* The visitor can copy the address if no mail app opens. */}
       <li>
-        <a href="mailto:mzmiguel.wd@gmail.com">{text.email}</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </li>
       <li>
         <ExternalLink
