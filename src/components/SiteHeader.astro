@@ -12,20 +12,31 @@ const { locale } = Astro.props;
 const homePath = getLocalePaths('/')[locale];
 ---
 
-<header class="container">
-  <a href={homePath}>Miguel Zuluaga</a>
-  <div class="actions">
-    <LanguageSwitch locale={locale} />
-    <ThemeToggle label={messages[locale].switchTheme} />
+<header>
+  <div class="bar container">
+    <a href={homePath}>Miguel Zuluaga</a>
+    <div class="actions">
+      <LanguageSwitch locale={locale} />
+      <ThemeToggle label={messages[locale].switchTheme} />
+    </div>
   </div>
 </header>
 
 <style>
   header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-page);
+    border-bottom: 1px solid var(--color-divider);
+    view-transition-name: site-header;
+  }
+
+  .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: var(--space-m);
+    padding-block: var(--space-s);
   }
 
   a {

@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+/* Keep linked sections below the fixed header. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 body {
   margin: 0;
   background: var(--color-page);
