@@ -171,6 +171,10 @@ const en = {
 
   contactTitle: "Hiring a junior developer? I'd like to talk.",
   newTab: 'opens in a new tab',
+
+  notFoundTitle: "This page doesn't exist.",
+  notFoundText: 'The address may have a mistake, or the page may have moved.',
+  goHome: 'Go to the home page',
 };
 
 const es: typeof en = {
@@ -347,6 +351,11 @@ const es: typeof en = {
 
   contactTitle: '¿Buscas un desarrollador junior? Me gustaría hablar contigo.',
   newTab: 'se abre en otra pestaña',
+
+  notFoundTitle: 'Esta página no existe.',
+  notFoundText:
+    'La dirección puede tener un error, o la página pudo cambiar de lugar.',
+  goHome: 'Ir a la página de inicio',
 };
 
 export const messages = { en, es };
