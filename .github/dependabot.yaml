@@ -1,0 +1,41 @@
+# Each update arrives as a pull request with the same checks as any other change.
+# Security updates don't wait for the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Bogota
+    # Wait before using a new version, because bad releases are often found in days.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check does not accept TypeScript 7 yet. Remove this when it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: America/Bogota
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+
+  # Read a Terraform plan before merging these: the checks don't run Terraform.
+  - package-ecosystem: terraform
+    directory: /infrastructure
+    schedule:
+      interval: monthly
+      timezone: America/Bogota
+    cooldown:
+      default-days: 7
