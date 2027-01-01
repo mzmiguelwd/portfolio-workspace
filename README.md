@@ -1,21 +1,40 @@
 # Miguel Zuluaga's portfolio
 
-The source code of my portfolio: a website where recruiters and developers can explore my projects and the technical decisions behind them.
+My portfolio as a full-stack developer, in English and Spanish: four projects, the decisions behind them and what each one cost.
 
-## Status
+**Live site:** https://mzmiguel.com
 
-The site is in development and is not online yet. The project setup and the automated checks are ready, and the next step is to build the pages.
+![The home page, with the headline "I build software and keep it running" and the Naticake project](docs/images/home.png)
+
+## How it works
+
+```mermaid
+flowchart LR
+  PR[Pull request] -->|checks pass| Main[main]
+  Main --> Build[Check and build]
+  Build -->|same files| Publish[Publish]
+  Publish -->|temporary permission| S3[(Private S3 bucket)]
+  Publish -->|clears the cache| CF[CloudFront]
+  S3 --> CF
+  CF -->|HTTPS| Visitor[Visitor]
+```
+
+Merging a pull request publishes the site. The pipeline builds it once, uploads those same files and finishes only when the live site reports the new commit in [`/version.txt`](https://mzmiguel.com/version.txt).
 
 ## Tech stack
 
-- **Astro** builds the pages as static HTML and adds JavaScript only where a page needs it. Most of this site is content, so it does not need a full React application.
+- **Astro** builds the pages as static HTML and adds JavaScript only where a page needs it.
 - **TypeScript** finds type errors before the site is published.
-- **Prettier** keeps the format consistent, so reviews focus on the code.
-- **GitHub Actions** runs the same checks on every pull request, so nothing depends on someone remembering to run them.
+- **Vitest and Prettier** test the code and keep its format consistent.
+- **GitHub Actions** runs the checks and publishes the site, without stored AWS keys.
+- **Terraform** describes the AWS resources: S3, CloudFront, the certificate and the permissions of the pipeline.
 
 ## Decisions
 
-I record the important technical decisions in `docs/adr`. The first one explains [why I chose Astro](docs/adr/0001-site-technology.md).
+I record the important technical decisions in `docs/adr`:
+
+1. [Why I chose Astro](docs/adr/0001-site-technology.md)
+2. [Why the site is on AWS and not on my own server](docs/adr/0002-hosting.md)
 
 ## Getting started
 
@@ -36,13 +55,35 @@ Then open `http://localhost:4321`.
 | :--------------------- | :--------------------------------------- |
 | `npm run dev`          | Starts the development server            |
 | `npm run build`        | Builds the site into `dist/`             |
-| `npm run preview`      | Serves the built site locally            |
+| `npm run preview`      | Serves the last build locally            |
 | `npm run check`        | Checks the types                         |
 | `npm test`             | Runs the unit tests                      |
 | `npm run format`       | Formats all the files                    |
 | `npm run format:check` | Checks the format without changing files |
 | `npm run verify`       | Runs all the checks and the build        |
 
-## How changes reach main
+## Project structure
 
-I create a branch, commit my changes and open a pull request. GitHub Actions then checks the format, types, tests and build. When the checks pass, I squash and merge the pull request and delete the branch. Direct pushes to `main` are blocked.
+| Folder                 | Content                                            |
+| :--------------------- | :------------------------------------------------- |
+| `src/content/projects` | The case studies, in `en` and `es`                 |
+| `src/i18n`             | The texts of the interface and the language routes |
+| `src/components`       | The parts of each page                             |
+| `infrastructure`       | The AWS resources, in Terraform                    |
+| `docs/adr`             | The technical decisions                            |
+
+## Infrastructure
+
+Changes to AWS are applied by hand, after reading the plan. The pipeline can publish the site, but it can't change the infrastructure.
+
+```sh
+terraform -chdir=infrastructure init
+terraform -chdir=infrastructure plan
+terraform -chdir=infrastructure apply
+```
+
+These commands need access to my AWS account.
+
+## How changes reach the site
+
+I create a branch, commit my changes and open a pull request. When the checks pass, I squash and merge it, and the pipeline publishes the result. Direct pushes to `main` are blocked.
