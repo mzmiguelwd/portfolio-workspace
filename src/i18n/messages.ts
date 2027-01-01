@@ -118,6 +118,53 @@ const en = {
       used: 'This site, which uses them without a framework in the browser.',
     },
   ],
+
+  processTitle:
+    'I follow the work from the first conversation with the client to the server.',
+  process: {
+    client: {
+      name: 'The client',
+      text: 'The owner of Naticake wanted to understand her sales. So we made every order record its fair, its payments and its discounts.',
+      tools: 'Interviews, backlog, sprint reviews',
+    },
+    interface: {
+      name: 'The interface',
+      text: 'One need becomes one clear screen. The counter takes the order, and the kitchen sees what it has to prepare.',
+      tools: 'React, TypeScript, Tailwind CSS',
+    },
+    data: {
+      name: 'The API and the data',
+      text: 'The server owns the rules and the money. The screen only asks.',
+      tools: 'Node.js, Express, Prisma, PostgreSQL',
+    },
+    pipeline: {
+      name: 'The pipeline',
+      text: 'A release is not done when it starts deploying. It is done when the live app reports the new version.',
+      tools: 'GitHub Actions, Vitest, CodeQL',
+    },
+    server: {
+      name: 'The server',
+      text: 'On my own server, a new version starts next to the old one. When something fails, I look for the cause, fix it and write down what happened.',
+      tools: 'Linux, Kubernetes, ArgoCD',
+    },
+  },
+  scenes: {
+    charge: 'Charge at the counter',
+    notify: 'Tell the kitchen',
+    sales: 'Understand the sales',
+    newOrder: 'New order',
+    pickup: 'Store pickup',
+    confirm: 'Confirm',
+    types: 'Format and types',
+    tests: 'Automated tests',
+    migrations: 'Database migrations',
+    version: 'Live version matches',
+    server: 'My own server',
+    oldVersion: 'Version 1',
+    standby: 'standby',
+    newVersion: 'Version 2',
+    live: 'live',
+  },
 };
 
 const es: typeof en = {
@@ -241,6 +288,53 @@ const es: typeof en = {
       used: 'Este sitio, que los usa sin un framework en el navegador.',
     },
   ],
+
+  processTitle:
+    'Sigo el trabajo desde la primera conversación con el cliente hasta el servidor.',
+  process: {
+    client: {
+      name: 'El cliente',
+      text: 'La dueña de Naticake quería entender sus ventas. Por eso hicimos que cada pedido registre su feria, sus pagos y sus descuentos.',
+      tools: 'Entrevistas, backlog, revisiones de sprint',
+    },
+    interface: {
+      name: 'La interfaz',
+      text: 'Una necesidad se vuelve una pantalla clara. La caja toma el pedido y la cocina ve lo que tiene que preparar.',
+      tools: 'React, TypeScript, Tailwind CSS',
+    },
+    data: {
+      name: 'La API y los datos',
+      text: 'El servidor es dueño de las reglas y del dinero. La pantalla solo pregunta.',
+      tools: 'Node.js, Express, Prisma, PostgreSQL',
+    },
+    pipeline: {
+      name: 'El pipeline',
+      text: 'Un despliegue no termina cuando empieza. Termina cuando la app en línea confirma que tiene la versión nueva.',
+      tools: 'GitHub Actions, Vitest, CodeQL',
+    },
+    server: {
+      name: 'El servidor',
+      text: 'En mi propio servidor, una versión nueva arranca junto a la anterior. Cuando algo falla, busco la causa, la corrijo y dejo escrito qué pasó.',
+      tools: 'Linux, Kubernetes, ArgoCD',
+    },
+  },
+  scenes: {
+    charge: 'Cobrar en la caja',
+    notify: 'Avisar a la cocina',
+    sales: 'Entender las ventas',
+    newOrder: 'Nuevo pedido',
+    pickup: 'Recoge en tienda',
+    confirm: 'Confirmar',
+    types: 'Formato y tipos',
+    tests: 'Pruebas automáticas',
+    migrations: 'Migraciones de datos',
+    version: 'Versión en línea correcta',
+    server: 'Mi propio servidor',
+    oldVersion: 'Versión 1',
+    standby: 'en espera',
+    newVersion: 'Versión 2',
+    live: 'en línea',
+  },
 };
 
 export const messages = { en, es };

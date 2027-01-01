@@ -1,0 +1,340 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  scene: keyof typeof frames;
+  locale: Locale;
+}
+
+// Every drawing is 440 units high and its frame is centered at y = 220.
+// The line enters and leaves each frame at the same x.
+const frames = {
+  client: { x: 110, width: 320, height: 200, radius: 10, line: 146 },
+  interface: { x: 172, width: 196, height: 280, radius: 24, line: 324 },
+  data: { x: 110, width: 320, height: 200, radius: 10, line: 138 },
+  pipeline: { x: 110, width: 320, height: 232, radius: 10, line: 146 },
+  server: { x: 100, width: 340, height: 210, radius: 10, line: 398 },
+};
+
+const { scene, locale } = Astro.props;
+const text = messages[locale].scenes;
+const names = Object.keys(frames) as Props['scene'][];
+const frame = frames[scene];
+const next = frames[names[names.indexOf(scene) + 1]];
+
+const top = 220 - frame.height / 2;
+const bottom = 220 + frame.height / 2;
+const nextTop = next && 660 - next.height / 2;
+const middle = next && (bottom + nextTop) / 2;
+// It starts and ends behind the frames, so they hide the ball when it stops.
+const line =
+  next &&
+  `M${frame.line} ${bottom - 26} V${bottom} C${frame.line} ${middle} ${next.line} ${middle} ${next.line} ${nextTop} V${nextTop + 26}`;
+
+// The part of the drawing that must cross the reading line to be revealed.
+const range = (from: number, to: number) =>
+  `animation-range: cover ${(from / 440) * 100}% cover ${(to / 440) * 100}%`;
+
+const box = {
+  x: frame.x,
+  y: top,
+  width: frame.width,
+  height: frame.height,
+  rx: frame.radius,
+};
+const requests = [text.charge, text.notify, text.sales];
+const checks = [text.types, text.tests, text.migrations, text.version];
+---
+
+<svg viewBox="80 0 380 440" aria-hidden="true">
+  {line && (
+    <g class="line">
+      <path d={line} />
+      <path
+        class="trail"
+        d={line}
+        pathLength="1"
+        style={range(bottom, nextTop)}
+      />
+      <g
+        class="ball"
+        style={`offset-path: path('${line}'); ${range(bottom, nextTop)}`}
+      >
+        <circle class="pulse" r="10" />
+        <circle r="10" />
+      </g>
+    </g>
+  )}
+
+  <rect class="box" {...box} />
+  <rect class="box lit" {...box} style={range(top, bottom)} />
+
+  {scene === 'client' &&
+    requests.map((request, index) => (
+      <g transform={`translate(146 ${166 + index * 54})`}>
+        <circle class="box" r="13" />
+        <circle
+          class="dot late"
+          r="6"
+          style={range(150 + index * 54, 180 + index * 54)}
+        />
+        <text x="30" y="6">
+          {request}
+        </text>
+      </g>
+    ))}
+
+  {scene === 'interface' && (
+    <g transform="translate(196 0)">
+      <text class="title" y="128">
+        {text.newOrder}
+      </text>
+      <path class="divider" d="M0 150 H148 M0 254 H148" />
+      <text y="184">Birthday cake</text>
+      <text class="small" y="210">
+        {text.pickup}
+      </text>
+      <text y="238">$11.000</text>
+      <rect class="box" y="278" width="148" height="50" rx="8" />
+      <text class="confirm" x="74" y="309">
+        {text.confirm}
+      </text>
+      <g class="late" style={range(278, 328)}>
+        <rect class="button" y="278" width="148" height="50" rx="8" />
+        <text class="confirm on" x="74" y="309">
+          {text.confirm}
+        </text>
+      </g>
+    </g>
+  )}
+
+  {scene === 'data' && (
+    <g>
+      <text class="title" x="134" y="158">
+        orders
+      </text>
+      <path class="divider" d="M110 180 H430 M110 226 H430 M110 273 H430" />
+      <text x="134" y="209">
+        Brigadeiro
+      </text>
+      <text class="end" x="406" y="209">
+        $11.000
+      </text>
+      <g class="late" style={range(226, 273)}>
+        <text x="134" y="256">
+          Birthday cake
+        </text>
+        <text class="end" x="406" y="256">
+          $11.000
+        </text>
+      </g>
+    </g>
+  )}
+
+  {scene === 'pipeline' &&
+    checks.map((check, index) => (
+      <g transform={`translate(146 ${148 + index * 48})`}>
+        <circle class="box" r="13" />
+        <path
+          class="check late"
+          d="M-6 0 L-1 5 L7 -5"
+          style={range(135 + index * 48, 161 + index * 48)}
+        />
+        <text x="30" y="6">
+          {check}
+        </text>
+      </g>
+    ))}
+
+  {scene === 'server' && (
+    <g>
+      <text class="title" x="122" y="154">
+        {text.server}
+      </text>
+      <rect class="box old" x="122" y="180" width="140" height="118" rx="8" />
+      <text x="140" y="210">
+        {text.oldVersion}
+      </text>
+      <text class="small" x="140" y="234">
+        {text.standby}
+      </text>
+      <g class="late" style={range(190, 298)}>
+        <rect class="box" x="278" y="180" width="140" height="118" rx="8" />
+        <circle class="dot" cx="398" cy="204" r="6" />
+        <text x="296" y="210">
+          {text.newVersion}
+        </text>
+        <text class="small" x="296" y="234">
+          {text.live}
+        </text>
+      </g>
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    font-size: 17px;
+
+    /* The timeline moves when the drawing crosses 60% of the screen height. */
+    view-timeline: --scene block;
+    view-timeline-inset: 60% 40%;
+  }
+
+  text {
+    fill: currentColor;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .small {
+    font-size: 15px;
+  }
+
+  .end {
+    text-anchor: end;
+  }
+
+  .confirm {
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .on {
+    fill: var(--color-page);
+  }
+
+  .box {
+    fill: var(--color-page);
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+  }
+
+  .trail {
+    stroke-dasharray: 1;
+  }
+
+  /* The ball only makes sense while it moves. */
+  .ball {
+    display: none;
+    offset-rotate: 0deg;
+  }
+
+  .old {
+    stroke-dasharray: 5 5;
+  }
+
+  .line path,
+  .divider {
+    fill: none;
+    stroke: var(--color-divider);
+    stroke-width: 1.5;
+  }
+
+  .box.lit,
+  .line .trail,
+  .check {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+
+  .dot,
+  .ball,
+  .button {
+    fill: var(--color-accent);
+  }
+
+  @media (max-width: 47rem) {
+    svg {
+      max-width: 24rem;
+      margin-block: -2rem;
+      margin-inline: auto;
+    }
+
+    .line {
+      display: none;
+    }
+  }
+
+  /* Without support or with reduced motion, the drawings are already complete. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ball {
+        display: block;
+      }
+
+      .lit,
+      .late,
+      .trail,
+      .ball {
+        /* No "animation" shorthand: the build would merge the timeline into it,
+           and browsers ignore that. */
+        animation-name: reveal;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --scene;
+      }
+
+      .late {
+        animation-name: appear;
+      }
+
+      .trail {
+        animation-name: draw;
+      }
+
+      .ball {
+        animation-name: travel;
+      }
+
+      .pulse {
+        animation: pulse 2.4s ease-out infinite;
+      }
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes travel {
+    from {
+      offset-distance: 0%;
+    }
+
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  @keyframes pulse {
+    to {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0.15;
+    }
+  }
+</style>

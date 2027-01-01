@@ -5,6 +5,7 @@ import { messages, type Locale } from '../i18n/messages';
 import { getLocalePaths } from '../i18n/paths';
 import LightText from './LightText.astro';
 import NaticakeScreens from './NaticakeScreens.astro';
+import Process from './Process.astro';
 import ProjectPanel from './ProjectPanel.astro';
 import ProjectTabs from './ProjectTabs.astro';
 import ServerRelease from './ServerRelease.astro';
@@ -83,6 +84,8 @@ const projects = (
   <SkillMap locale={locale} projects={projects} />
 
   <Training locale={locale} />
+
+  <Process locale={locale} />
 </BaseLayout>
 
 <style>

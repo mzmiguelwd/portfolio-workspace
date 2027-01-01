@@ -1,0 +1,84 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+import ProcessScene from './ProcessScene.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const scenes = ['client', 'interface', 'data', 'pipeline', 'server'] as const;
+---
+
+<section class="container">
+  <h2>{text.processTitle}</h2>
+
+  <ol>
+    {scenes.map((scene) => (
+      <li>
+        <div>
+          <h3>{text.process[scene].name}</h3>
+          <p>{text.process[scene].text}</p>
+          <p class="tools">{text.process[scene].tools}</p>
+        </div>
+        <ProcessScene scene={scene} locale={locale} />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  section {
+    padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  h2 {
+    max-width: 18em;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr min(28.75rem, 50%);
+    align-items: center;
+    gap: clamp(1.5rem, 8vw, 7.5rem);
+  }
+
+  h3 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+  }
+
+  p {
+    max-width: 28em;
+    margin-top: 0.875rem;
+    font-size: var(--text-lead);
+  }
+
+  .tools {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  /* Small screens: the drawing goes above its text. */
+  @media (max-width: 47rem) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 2.5rem;
+    }
+
+    li > div {
+      order: 1;
+    }
+
+    h2 {
+      margin-bottom: var(--space-l);
+    }
+  }
+</style>
