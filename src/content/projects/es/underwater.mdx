@@ -1,0 +1,57 @@
+---
+name: Detección de objetos submarinos
+order: 3
+visual: underwater
+summary: 'Investigación sobre cómo detectar objetos en fotos submarinas oscuras y borrosas. ¿Sirve de algo mejorar la imagen antes?'
+role: 'Investigación universitaria guiada por una profesora, que propuso el tema y revisó los resultados conmigo. Entrené y probé 9 modelos y, en promedio, procesar las imágenes no dio mejores resultados.'
+details:
+  status: 'El estudio está terminado. El informe y el código están en GitHub.'
+  technologies: [Python, Ultralytics, OpenCV, Google Colab]
+  code: https://github.com/mzmiguelwd/univalle-underwater-object-detection-research
+---
+
+## Por qué es difícil ver bajo el agua
+
+El agua altera la luz, y las partículas que flotan en ella devuelven parte de esa luz hacia la cámara. Esto se llama retrodispersión. Las fotos pierden contraste y los objetos se confunden con el fondo.
+
+Lo habitual es limpiar primero la imagen y después buscar los objetos. Yo quería saber si ese paso realmente le sirve al detector.
+
+## Cómo comparé los modelos
+
+Usé RUOD, un conjunto público de fotos submarinas con 10 tipos de objetos, como peces, medusas, corales y buzos. Preparé cuatro versiones de las mismas fotos:
+
+1. Las fotos originales.
+2. Fotos con CLAHE, que mejora el contraste por zonas.
+3. CLAHE y un filtro bilateral, que reduce el ruido pero conserva los bordes.
+4. CLAHE y un filtro gaussiano, que reduce el ruido suavizando la imagen.
+
+Entrené dos detectores, YOLOv8 y RT-DETR, con cada versión. También entrené YOLO26, más reciente, con las fotos originales. En total son nueve modelos.
+
+Para compararlos de forma justa, todos usaron las mismas fotos de entrenamiento y entrenaron durante 50 rondas. Aparté el 20 % de las fotos y las usé solo para la prueba final.
+
+## Qué encontré
+
+El puntaje va de 0 a 1 y mide qué tan bien el detector encuentra cada objeto y marca su posición.
+
+| Fotos             | YOLOv8    | RT-DETR   |
+| ----------------- | --------- | --------- |
+| Originales        | **0,629** | **0,641** |
+| CLAHE             | 0,622     | 0,638     |
+| CLAHE y bilateral | 0,622     | 0,638     |
+| CLAHE y gaussiano | 0,623     | 0,640     |
+
+Las fotos originales dieron el mejor promedio con los dos detectores. Una imagen que nosotros vemos mejor no siempre es mejor para el modelo.
+
+Hubo excepciones. Con RT-DETR, la versión gaussiana pasó de 0,661 a 0,679 en medusas.
+
+## Qué no demuestran estos resultados
+
+Entrené cada modelo una sola vez, y las diferencias son pequeñas. Algunas podrían ser casualidad. Puedo decir que no encontré una mejora, pero no que mejorar las imágenes nunca sirva.
+
+Además, entrené en la versión gratuita de Google Colab, que cierra la sesión al llegar a su límite. Cuando eso pasaba, empezaba otro entrenamiento desde los pesos guardados. No es exactamente lo mismo que entrenar sin parar.
+
+## Qué haría distinto
+
+1. **Guardar todo desde el primer día.** Al principio perdí entrenamientos completos porque solo guardaba los resultados al final.
+2. **Entrenar cada modelo varias veces.** Así sabría si una diferencia pequeña es real o casualidad.
+3. **Anotar cada ajuste.** Quiero que cualquiera pueda repetir el experimento y obtener el mismo resultado.
