@@ -14,37 +14,37 @@ import OrderFlow from '../../../components/OrderFlow.astro';
 
 ## The problem
 
-The owner took her orders on WhatsApp. At the end of each day, she counted the sales by hand and copied them into Excel to know how much she had sold, and of what.
+The owner took her orders on WhatsApp. At the end of the day, she counted the sales by hand and copied them into Excel to see her total and how much she had sold of each product.
 
-It took time every day, and comparing one day with another was difficult.
+This took time every day. Comparing sales between days, or finding out which product sold best, was hard.
 
 ## Three technical decisions
 
 ### The kitchen sees new orders live
 
-The kitchen needed to see each new order without refreshing the page. I considered asking the server every few seconds, which wastes requests, and WebSockets, which let both sides send messages.
+The kitchen needed to see each new order without refreshing the page. I thought about two options: asking the server every few seconds, which creates many useless requests, or using WebSockets, which let both sides send messages.
 
-**I chose Server-Sent Events.** The information only travels from the server to the screen, so a two-way channel was not necessary. When the kitchen starts an order, that is a normal request.
+**I chose Server-Sent Events.** The information only travels from the server to the screen, so a two-way channel was not necessary. When the kitchen starts preparing an order, it sends a normal request.
 
-**What it cost.** If the connection drops, the screen misses the new events. When it reconnects, it loads the full list again, because the database is the only source of truth. The connections also live in the memory of one server, so with more servers I would need a shared channel.
+**What it cost.** If the connection drops, the screen misses the events sent in that moment. That is why, when it reconnects, it loads the full list again from the database, the only source of truth. The connections are also kept in the memory of one server, so with more servers I would need a shared channel.
 
-### Test data lives inside production
+### Test data lives next to the real data
 
-I needed to show and test the real app without changing the client's sales. The usual answer is a second environment with its own database, but the budget did not allow it.
+I needed to show and test the real app without changing the client's sales. The usual solution is a second environment with its own database, but we didn't have the budget for it.
 
-**I chose to mark the test data.** Everything a developer account creates is saved as a test. The server decides it from the account's role, never from the browser, and each query filters by that mark. The database also rejects an order that does not match its customer.
+**I chose to mark the test data.** Everything a developer account creates is saved as a test. The server decides this from the account's role, never the browser, and every query filters by that mark. The database also rejects a real order linked to a test customer, and the other way around.
 
-**What it cost.** Every new query must remember the filter, or test orders would mix with the real sales. Both kinds also share the same counter, so my tests leave gaps in the client's order numbers. With more budget, I would use a separate environment.
+**What it cost.** I have to remember the filter in every new query, or test orders would mix with the real sales. All the orders also share the same numbering, so my tests leave gaps in the numbers the client sees. With more budget, I would use a separate environment.
 
-### A guided WhatsApp bot instead of AI
+### A WhatsApp bot with a menu instead of AI
 
-Customers already ordered on WhatsApp, so I wanted a bot that could take those orders. I tried letting an AI hold the whole conversation. The free models were often unavailable or took too long to answer simple questions, and the client did not need to pay for a better one.
+Customers were already ordering on WhatsApp, so I wanted to build a bot that could take those orders. First, I tried an AI that handled the whole conversation, but the free models often failed or took too long to answer simple questions, and paying for a better one wasn't worth it for the client.
 
-**I chose a guided flow** with buttons and lists. It is predictable, and a person can take over the chat at any time.
+**I chose a guided menu** with buttons and lists. Customers always know what comes next, and someone from the team can take over the chat at any time.
 
-**What it cost.** The bot is built and tested, but it is not in use. Turning it on needed another phone line, or changes to the number her customers already know, and the benefit did not justify it yet.
+**What it cost.** The bot is finished and tested, but it isn't in use. To turn it on, we needed another phone line or changes to the number her customers already know, and for now the benefit didn't justify it.
 
-**What I learned.** This was also our final university project, and we wanted to show these integrations. In a normal project, I would compare the real benefit with the cost before building.
+**What I learned.** This was also our final university project, and we wanted to prove that we could build these integrations. In a different context, I would compare the real benefit with the cost before building.
 
 ## How an order travels
 
@@ -52,6 +52,22 @@ Customers already ordered on WhatsApp, so I wanted a bot that could take those o
 
 1. The counter sends the products and quantities, but never the price.
 2. The API reads the current prices, calculates the total and saves the order.
-3. Only after the order is saved, the API tells the kitchen screen.
+3. Once the order is saved, the API notifies the kitchen screen.
 
-The order of the last two steps matters. If the API told the kitchen first and saving failed, the team would prepare an order that does not exist.
+The order of the last two steps matters. If the API notified the kitchen first and then failed to save the order, the team would prepare an order that doesn't exist.
+
+## How I know it works
+
+More than 1,000 automated tests cover orders, permissions, payments and the separation of test data. Every pull request also applies all the database changes to an empty PostgreSQL database, to find errors before they reach the real data.
+
+A deployment is only complete when the live app confirms that it is running the version I just released. If the new version doesn't start, the deployment fails and I find out.
+
+## Where it is today
+
+Version 1.0.0 is live, and the owner is trying it step by step. I don't have usage numbers to share yet.
+
+## What I would improve
+
+1. **Find out about problems first.** Today, if the app goes down, the owner notices before I do. I would add an external monitor that alerts me, and error tracking.
+2. **Test against a real database.** The server tests use a simulated one, so they don't catch errors in the database rules, or the ones that appear when two people change the same order at once.
+3. **Stop the server from going to sleep.** It runs on a free plan that shuts it down after 15 minutes without visits, and starting again can take about a minute.
