@@ -8,6 +8,7 @@ import NaticakeScreens from './NaticakeScreens.astro';
 import ProjectPanel from './ProjectPanel.astro';
 import ProjectTabs from './ProjectTabs.astro';
 import ServerRelease from './ServerRelease.astro';
+import SkillMap from './SkillMap.astro';
 import StudyRoom from './StudyRoom.astro';
 import UnderwaterScene from './UnderwaterScene.astro';
 
@@ -77,6 +78,8 @@ const projects = (
       );
     })}
   </ProjectTabs>
+
+  <SkillMap locale={locale} projects={projects} />
 </BaseLayout>
 
 <style>

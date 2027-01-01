@@ -1,3 +1,5 @@
+import type { Skill } from '../skills';
+
 const en = {
   homeTitle: 'Miguel Zuluaga | Full-stack developer',
   homeDescription:
@@ -59,6 +61,20 @@ const en = {
   server: 'Server',
   browserA: 'Browser A',
   browserB: 'Browser B',
+  skillsTitle: 'Every skill has a project behind it',
+  skillsIntro: 'Choose a skill to see where I used it and what I did.',
+  skillsLabel: 'Skills',
+  skills: {
+    frontend: 'Frontend',
+    backend: 'Backend',
+    databases: 'Databases',
+    systemDesign: 'System design',
+    testing: 'Testing',
+    devops: 'DevOps',
+    infrastructure: 'Infrastructure',
+    machineLearning: 'Machine learning',
+    product: 'Product',
+  } satisfies Record<Skill, string>,
 };
 
 const es: typeof en = {
@@ -125,6 +141,20 @@ const es: typeof en = {
   server: 'Servidor',
   browserA: 'Navegador A',
   browserB: 'Navegador B',
+  skillsTitle: 'Cada habilidad tiene un proyecto detrás',
+  skillsIntro: 'Elige una habilidad para ver dónde la usé y qué hice.',
+  skillsLabel: 'Habilidades',
+  skills: {
+    frontend: 'Frontend',
+    backend: 'Backend',
+    databases: 'Bases de datos',
+    systemDesign: 'Diseño de sistemas',
+    testing: 'Pruebas',
+    devops: 'DevOps',
+    infrastructure: 'Infraestructura',
+    machineLearning: 'Machine learning',
+    product: 'Producto',
+  },
 };
 
 export const messages = { en, es };
