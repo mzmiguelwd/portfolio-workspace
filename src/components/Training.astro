@@ -1,0 +1,100 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const text = messages[Astro.props.locale];
+---
+
+<section class="container">
+  <h2>{text.trainingTitle}</h2>
+  <p class="intro">{text.trainingIntro}</p>
+
+  {/* Wide screens show the labels once, here, instead of in every row. */}
+  <div class="row labels" aria-hidden="true">
+    <span>{text.training}</span>
+    <span>{text.learned}</span>
+    <span>{text.used}</span>
+  </div>
+
+  {text.courses.map(({ name, school, learned, used }) => (
+    <article class="row">
+      <div>
+        <h3>{name}</h3>
+        <p class="school">{school}</p>
+      </div>
+      <div>
+        <p class="label">{text.learned}</p>
+        <p>{learned}</p>
+      </div>
+      <div>
+        <p class="label">{text.used}</p>
+        <p>{used}</p>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  section {
+    padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .intro {
+    max-width: 34em;
+    margin-block: var(--space-m) 2.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 0.875rem 3rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .labels {
+    padding-block: 0 0.75rem;
+    border: 0;
+  }
+
+  .labels,
+  .label,
+  .school {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  h3 {
+    font-size: 1.625rem;
+    font-weight: 400;
+  }
+
+  .school {
+    margin-top: 0.375rem;
+  }
+
+  /* Wide screens: the labels of each row are only for screen readers. */
+  @media (min-width: 47.01rem) {
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 47rem) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .labels {
+      display: none;
+    }
+  }
+</style>
