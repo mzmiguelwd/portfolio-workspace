@@ -53,6 +53,12 @@ const en = {
     'Diagram: the counter sends an order to the API, the API saves it in PostgreSQL and then notifies the kitchen',
   counter: 'Counter',
   kitchen: 'Kitchen',
+
+  callAlt:
+    'Diagram: two browsers connect to the server to find each other, and then send the video directly',
+  server: 'Server',
+  browserA: 'Browser A',
+  browserB: 'Browser B',
 };
 
 const es: typeof en = {
@@ -113,6 +119,12 @@ const es: typeof en = {
     'Diagrama: la caja envía un pedido a la API, la API lo guarda en PostgreSQL y luego avisa a la cocina',
   counter: 'Caja',
   kitchen: 'Cocina',
+
+  callAlt:
+    'Diagrama: dos navegadores se conectan al servidor para encontrarse y luego se envían el video directamente',
+  server: 'Servidor',
+  browserA: 'Navegador A',
+  browserB: 'Navegador B',
 };
 
 export const messages = { en, es };
