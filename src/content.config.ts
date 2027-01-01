@@ -15,7 +15,7 @@ const projects = defineCollection({
       .object({
         status: z.string(),
         technologies: z.array(z.string()),
-        code: z.url(),
+        code: z.url().optional(),
       })
       .optional(),
   }),
