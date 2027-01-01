@@ -42,6 +42,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install the test browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      # They open the same files that are published.
+      - name: Test the built site
+        run: npm run test:e2e -- --forbid-only
+
       # The deployment compares this file with the published one.
       - name: Record the version
         run: echo "$GITHUB_SHA" > dist/version.txt
