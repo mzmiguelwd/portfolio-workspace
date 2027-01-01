@@ -98,7 +98,7 @@ const en = {
       school: 'Udemy, 64 hours, August 2026',
       learned:
         'Building pipelines that test and deploy an app. I also practiced with AWS, Jenkins and Grafana during the course.',
-      used: 'The pipelines of Naticake and this site, and the releases on my own server.',
+      used: 'The pipeline that publishes this site to AWS, the one of Naticake, and the releases on my own server.',
     },
     {
       name: 'Docker & Kubernetes: The Practical Guide',
@@ -278,7 +278,7 @@ const es: typeof en = {
       school: 'Udemy, 64 horas, agosto de 2026',
       learned:
         'Crear pipelines que prueban y despliegan una app. En el curso también practiqué con AWS, Jenkins y Grafana.',
-      used: 'Los pipelines de Naticake y de este sitio, y los despliegues en mi propio servidor.',
+      used: 'El pipeline que publica este sitio en AWS, el de Naticake y los despliegues en mi propio servidor.',
     },
     {
       name: 'Docker & Kubernetes: The Practical Guide',
