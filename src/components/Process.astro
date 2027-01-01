@@ -11,7 +11,7 @@ const text = messages[locale];
 const scenes = ['client', 'interface', 'data', 'pipeline', 'server'] as const;
 ---
 
-<section class="container">
+<section id="process" class="container">
   <h2>{text.processTitle}</h2>
 
   <ol>
@@ -30,6 +30,7 @@ const scenes = ['client', 'interface', 'data', 'pipeline', 'server'] as const;
 
 <style>
   section {
+    scroll-margin-top: var(--space-l);
     padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
   }
 

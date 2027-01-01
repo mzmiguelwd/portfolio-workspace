@@ -1,0 +1,184 @@
+---
+import { messages, type Locale } from '../i18n/messages';
+import { getLocalePaths } from '../i18n/paths';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = messages[locale];
+const homePath = getLocalePaths('/')[locale];
+const links = [
+  { href: `${homePath}#projects`, name: text.projects },
+  { href: `${homePath}#skills`, name: text.skillsLabel },
+  { href: `${homePath}#process`, name: text.processLabel },
+  // Every page has the contact section.
+  { href: '#contact', name: text.contactLabel },
+];
+---
+
+<site-menu>
+  <button type="button" popovertarget="site-menu" aria-label={text.menu}>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M3 6H21"></path>
+      <path d="M3 12H21"></path>
+      <path d="M3 18H21"></path>
+    </svg>
+  </button>
+  <nav id="site-menu" popover aria-label={text.menu}>
+    {links.map(({ href, name }) => (
+      <a href={href}>{name}</a>
+    ))}
+  </nav>
+</site-menu>
+
+<script>
+  class SiteMenu extends HTMLElement {
+    connectedCallback() {
+      const nav = this.querySelector('nav');
+
+      // The browser opens and closes the menu, except when a link only moves
+      // the visitor to another part of the same page.
+      nav?.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) nav.hidePopover();
+      });
+    }
+  }
+
+  customElements.define('site-menu', SiteMenu);
+</script>
+
+<style>
+  site-menu {
+    margin-left: auto;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    /* Align the lines with the edge of the page. */
+    margin-right: -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--color-link-hover);
+  }
+
+  path {
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    transform-origin: 12px 12px;
+  }
+
+  /* The open menu turns the three lines into a cross. */
+  button:has(+ nav:popover-open) {
+    path:nth-child(1) {
+      transform: rotate(45deg) translateY(6px);
+    }
+
+    path:nth-child(2) {
+      opacity: 0;
+    }
+
+    path:nth-child(3) {
+      transform: rotate(-45deg) translateY(-6px);
+    }
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  @media (max-width: 54rem) {
+    site-menu {
+      order: 1;
+      margin-left: 0;
+    }
+
+    nav {
+      position: fixed;
+      inset: 3.75rem 0 auto;
+      width: 100%;
+      margin: 0;
+      padding: var(--space-s) clamp(1.25rem, 4vw, 2rem) var(--space-l);
+      border: 0;
+      border-block: 1px solid var(--color-divider);
+      background: var(--color-page);
+      color: var(--color-text);
+    }
+
+    /* Set the page back while the menu is open, but not the header. */
+    nav::backdrop {
+      inset: calc(3.75rem + 1px) 0 0;
+      background: light-dark(rgb(41 32 58 / 25%), rgb(0 0 0 / 50%));
+      backdrop-filter: blur(4px);
+    }
+
+    a {
+      display: block;
+      padding-block: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+  }
+
+  /* Wide screens: the same links are always visible, without the button. */
+  @media (min-width: 54.01rem) {
+    button {
+      display: none;
+    }
+
+    nav {
+      position: static;
+      display: flex;
+      gap: clamp(1rem, 2.2vw, 1.75rem);
+      width: auto;
+      margin: 0 1.25rem 0 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      padding-block: 0.625rem;
+      font-size: var(--text-small);
+    }
+  }
+
+  @media (max-width: 54rem) and (prefers-reduced-motion: no-preference) {
+    path {
+      transition:
+        transform 0.3s ease,
+        opacity 0.2s ease;
+    }
+
+    nav:popover-open {
+      clip-path: inset(0);
+      transition: clip-path 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+
+      @starting-style {
+        clip-path: inset(0 0 100%);
+      }
+    }
+
+    nav:popover-open::backdrop {
+      opacity: 1;
+      transition: opacity 0.35s ease;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+</style>

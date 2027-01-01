@@ -7,7 +7,7 @@ interface Props {
 const { label, projects } = Astro.props;
 ---
 
-<project-tabs>
+<project-tabs id="projects">
   <nav class="container" aria-label={label}>
     {projects.map(({ id, name }) => (
       <a href={`#${id}`}>{name}</a>
@@ -38,8 +38,8 @@ const { label, projects } = Astro.props;
       const openFromAddress = () => {
         const linked = panels.find((panel) => `#${panel.id}` === location.hash);
 
-        show((linked ?? panels[0]).id);
         if (linked && nav) {
+          show(linked.id);
           // Leave room for the tabs, because the browser scrolls to the panel.
           linked.style.scrollMarginTop = `${nav.offsetHeight}px`;
           linked.scrollIntoView();
@@ -62,6 +62,7 @@ const { label, projects } = Astro.props;
       });
 
       window.addEventListener('hashchange', openFromAddress);
+      show(panels[0].id);
       openFromAddress();
     }
   }
