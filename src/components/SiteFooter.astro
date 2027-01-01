@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import photo from '../assets/miguel-zuluaga.jpg';
 import { messages, type Locale } from '../i18n/messages';
+import { getLocalePaths } from '../i18n/paths';
 import ExternalLink from './ExternalLink.astro';
 import LightText from './LightText.astro';
 
@@ -43,6 +44,9 @@ const text = messages[locale];
         <ExternalLink href="https://github.com/mzmiguelwd" locale={locale}>
           GitHub
         </ExternalLink>
+      </li>
+      <li>
+        <a href={getLocalePaths('/projects/site/')[locale]}>{text.aboutSite}</a>
       </li>
     </ul>
   </div>

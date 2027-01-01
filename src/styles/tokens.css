@@ -6,6 +6,7 @@
   --color-panel-server: light-dark(#dce6da, #18291f);
   --color-panel-underwater: #12363f;
   --color-panel-space-uv: light-dark(#dbe5f5, #1a2338);
+  --color-panel-site: light-dark(#f1e0e6, #321d29);
   --color-text: light-dark(#29203a, #f1edf8);
   --color-text-muted: light-dark(#655c74, #b3a9c4);
   --color-divider: light-dark(#d5cfe0, #3b3150);

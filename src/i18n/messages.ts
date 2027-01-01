@@ -64,6 +64,14 @@ const en = {
   server: 'Server',
   browserA: 'Browser A',
   browserB: 'Browser B',
+
+  publishAlt:
+    'Diagram: GitHub Actions uploads the site to S3, CloudFront reads it from there and delivers it to you',
+  publishes: 'Publishes',
+  stores: 'Stores the files',
+  delivers: 'Delivers them',
+  you: 'You',
+  reads: 'Read the page',
   skillsTitle: 'Every skill has a project behind it',
   skillsIntro: 'Choose a skill to see where I used it and what I did.',
   skillsLabel: 'Skills',
@@ -170,6 +178,7 @@ const en = {
   },
 
   contactTitle: "Hiring a junior developer? I'd like to talk.",
+  aboutSite: 'How I built this site',
   newTab: 'opens in a new tab',
 
   notFoundTitle: "This page doesn't exist.",
@@ -244,6 +253,14 @@ const es: typeof en = {
   server: 'Servidor',
   browserA: 'Navegador A',
   browserB: 'Navegador B',
+
+  publishAlt:
+    'Diagrama: GitHub Actions sube el sitio a S3, y CloudFront lo lee de allí y te lo entrega',
+  publishes: 'Publica',
+  stores: 'Guarda archivos',
+  delivers: 'Los entrega',
+  you: 'Tú',
+  reads: 'Lees la página',
   skillsTitle: 'Cada habilidad tiene un proyecto detrás',
   skillsIntro: 'Elige una habilidad para ver dónde la usé y qué hice.',
   skillsLabel: 'Habilidades',
@@ -350,6 +367,7 @@ const es: typeof en = {
   },
 
   contactTitle: '¿Buscas un desarrollador junior? Me gustaría hablar contigo.',
+  aboutSite: 'Cómo construí este sitio',
   newTab: 'se abre en otra pestaña',
 
   notFoundTitle: 'Esta página no existe.',

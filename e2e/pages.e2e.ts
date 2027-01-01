@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const pages = ['', 'es/'].flatMap((language) => [
   `/${language}`,
-  ...['naticake', 'server', 'underwater', 'space-uv'].map(
+  ...['naticake', 'server', 'underwater', 'space-uv', 'site'].map(
     (project) => `/${language}projects/${project}/`,
   ),
 ]);

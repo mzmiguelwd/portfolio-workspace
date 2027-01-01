@@ -1,0 +1,77 @@
+---
+name: Este sitio
+order: 5
+visual: site
+summary: 'El portafolio que estás leyendo, en dos idiomas. Al fusionar un pull request, se publica en AWS.'
+role: 'Tomé las decisiones de producto y diseño, probé cada cambio y lo publiqué. Usé IA para escribir y revisar el código.'
+skills:
+  frontend: 'Un sitio rápido, en dos idiomas y dos temas, con menos de 2 KB de JavaScript en la portada.'
+  testing: 'Pruebas que abren cada página en un navegador antes de publicarla.'
+  devops: 'Un pipeline que publica en AWS sin claves guardadas.'
+  infrastructure: 'Almacenamiento, distribución y certificado en AWS, descritos con Terraform.'
+details:
+  status: 'En línea desde enero de 2027, con un monitor externo que lo revisa cada cinco minutos.'
+  technologies:
+    [Astro, TypeScript, AWS, Terraform, GitHub Actions, Playwright, Vitest]
+  code: https://github.com/mzmiguelwd/portfolio-workspace
+---
+
+import PublishFlow from '../../../components/PublishFlow.astro';
+
+## Cómo te llega un cambio
+
+<PublishFlow locale="es" />
+
+1. Cuando fusiono un cambio, GitHub Actions lo revisa, construye el sitio y sube los archivos a S3. Ese almacenamiento es privado.
+2. CloudFront es el único servicio que puede leer esos archivos. Guarda copias cerca de cada visitante.
+3. Tú recibes la página por HTTPS.
+
+El pipeline solo termina cuando el sitio en línea dice que tiene la versión nueva.
+
+## Tres decisiones técnicas
+
+### No vive en mi propio servidor
+
+Ya tenía un servidor con Kubernetes, y poner el sitio allí no habría sumado nada a la factura. Pero uso ese servidor para aprender, así que lo cambio mucho. Un error allí también podía tumbar la página donde una empresa está leyendo sobre mí.
+
+**Elegí AWS,** con los archivos en S3 y CloudFront delante. Terraform describe esos recursos en código, así que puedo leer cada cambio antes de aplicarlo. El pipeline pide un permiso temporal cada vez, y por eso no hay una clave de AWS que robar o renovar.
+
+**Lo que costó.** Hay más partes que aprender y configurar. Además, aplico a mano los cambios en AWS, porque el pipeline necesitaría permisos mucho más amplios para hacerlo. Y la cuenta puede generar cobros: una alerta me avisa al llegar a un dólar al mes, pero no detiene el gasto.
+
+### Astro en vez de React
+
+Conozco React y lo uso en Naticake, donde la pantalla cambia con cada pedido. Aquí casi todo es texto que la gente solo lee.
+
+**Elegí Astro.** Las páginas se construyen antes de publicarlas, así que llegan listas para leer. La portada envía menos de 2 KB de JavaScript.
+
+**Lo que costó.** Lo que React hace solo, aquí se hace a mano. En las pestañas de los proyectos, por ejemplo, mi código decide qué panel se ve.
+
+### Cada idioma tiene su propia dirección
+
+Cambiar el texto en el navegador era más simple. Pero entonces un enlace compartido se abriría siempre en el mismo idioma.
+
+**Elegí una página por idioma.** Puedo enviar un enlace en español, y los buscadores encuentran las dos versiones.
+
+**Lo que costó.** Tengo que escribir y actualizar cada texto dos veces.
+
+## El error que aparecía solo a veces
+
+Cuando cambias de idioma, el sitio te deja en el mismo párrafo. Pero a veces saltaba a otra sección.
+
+**La causa.** Dos cosas movían la página. Mi código recuperaba el párrafo y, si la dirección tenía un `#`, el navegador podía desplazarse otra vez después. Dependía de cuál terminara de último.
+
+**El arreglo.** El sitio oculta el `#` mientras carga la página y lo devuelve al final.
+
+**Lo que aprendí.** Todas las revisiones habían pasado, porque ninguna abría el sitio. Ahora lo hace un navegador real antes de cada publicación, y una de sus pruebas repite este caso.
+
+## Cómo sé que funciona
+
+Antes de cada publicación, un navegador abre todas las páginas en los dos idiomas y los dos temas. Busca errores, enlaces rotos y problemas de accesibilidad, y usa las pestañas, el menú y el mapa de habilidades.
+
+El 1 de enero de 2027, la herramienta de Google le dio a la portada 100 de 100 en móvil en rendimiento, accesibilidad, buenas prácticas y SEO. Es una prueba en un ambiente controlado. Todavía no tengo datos de visitantes reales.
+
+## Qué mejoraría
+
+1. **Probar en más navegadores.** Las pruebas solo usan Chromium, así que se les puede escapar un error que aparezca solo en Firefox o Safari.
+2. **Ver los cambios de AWS en cada pull request.** Hoy los leo en mi computador. El pipeline podría mostrarlos sin tener permiso para aplicarlos.
+3. **Saber qué tan rápido es para los visitantes reales,** sin seguirlos ni guardar datos personales.
