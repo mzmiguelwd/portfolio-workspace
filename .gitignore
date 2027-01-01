@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# terraform (the state can contain sensitive values)
+.terraform/
+*.tfstate
+*.tfstate.*
