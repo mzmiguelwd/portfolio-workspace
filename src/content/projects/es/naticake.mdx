@@ -14,37 +14,37 @@ import OrderFlow from '../../../components/OrderFlow.astro';
 
 ## El problema
 
-La dueña recibía los pedidos por WhatsApp. Al final de cada día contaba las ventas a mano y las pasaba a Excel para saber cuánto había vendido, y de qué.
+La dueña recibía los pedidos por WhatsApp. Al final del día contaba las ventas a mano y las pasaba a Excel para saber cuánto había vendido en total y cuánto de cada producto.
 
-Le tomaba tiempo todos los días, y comparar un día con otro era difícil.
+Eso le quitaba tiempo todos los días. Y comparar las ventas de un día con las de otro, o saber qué producto se vendía más, era complicado.
 
 ## Tres decisiones técnicas
 
 ### La cocina ve los pedidos en vivo
 
-La cocina necesitaba ver cada pedido nuevo sin recargar la página. Consideré preguntarle al servidor cada pocos segundos, que desperdicia peticiones, y WebSockets, que permite que los dos lados envíen mensajes.
+La cocina necesitaba ver cada pedido nuevo sin recargar la página. Pensé en dos opciones: preguntarle al servidor cada pocos segundos, lo que genera muchas peticiones inútiles, o usar WebSockets, que sirven para que ambos lados se envíen mensajes.
 
-**Elegí Server-Sent Events.** La información solo viaja del servidor a la pantalla, así que no hacía falta un canal en dos direcciones. Cuando la cocina empieza un pedido, esa es una petición normal.
+**Elegí Server-Sent Events.** La información solo viaja del servidor a la pantalla, así que no hacía falta un canal de doble vía. Cuando la cocina empieza a preparar un pedido, envía una petición normal.
 
-**Lo que costó.** Si se cae la conexión, la pantalla se pierde los avisos nuevos. Al reconectarse carga la lista completa, porque la base de datos es la única fuente de la verdad. Además, las conexiones viven en la memoria de un solo servidor: con más servidores necesitaría un canal compartido.
+**Lo que costó.** Si se cae la conexión, la pantalla no recibe los avisos de ese momento. Por eso, al reconectarse, vuelve a cargar la lista completa desde la base de datos, que es la única fuente de la verdad. Además, las conexiones se guardan en la memoria de un solo servidor; con más servidores necesitaría un canal compartido.
 
-### Los datos de prueba viven dentro de producción
+### Los datos de prueba conviven con los reales
 
-Necesitaba mostrar y probar la app real sin alterar las ventas de la clienta. Lo habitual es tener un segundo entorno con su propia base de datos, pero el presupuesto no lo permitía.
+Necesitaba mostrar y probar la app real sin alterar las ventas de la clienta. Lo habitual es tener otro entorno con su propia base de datos, pero el presupuesto no alcanzaba.
 
-**Elegí marcar los datos de prueba.** Todo lo que crea una cuenta de desarrollador se guarda como prueba. Lo decide el servidor según el rol de la cuenta, nunca el navegador, y cada consulta filtra por esa marca. Además, la base de datos rechaza un pedido que no coincida con su cliente.
+**Elegí marcar los datos de prueba.** Todo lo que crea una cuenta de desarrollador se guarda como prueba. Eso lo decide el servidor según el rol de la cuenta, nunca el navegador, y cada consulta filtra por esa marca. Además, la base de datos rechaza un pedido real asociado a un cliente de prueba, y al contrario.
 
-**Lo que costó.** Cada consulta nueva debe recordar el filtro, o los pedidos de prueba se mezclarían con las ventas reales. Los dos tipos también comparten el mismo contador, así que mis pruebas dejan saltos en los números de pedido de la clienta. Con más presupuesto, usaría un entorno aparte.
+**Lo que costó.** Hay que acordarse del filtro en cada consulta nueva; si no, los pedidos de prueba se mezclarían con las ventas reales. Además, todos los pedidos comparten la misma numeración, así que mis pruebas dejan saltos en los números que ve la clienta. Con más presupuesto, usaría un entorno aparte.
 
-### Un bot de WhatsApp guiado en lugar de IA
+### Un bot de WhatsApp con menú en lugar de IA
 
-Los clientes ya pedían por WhatsApp, así que quería un bot que recibiera esos pedidos. Probé que una IA llevara toda la conversación. Los modelos gratuitos muchas veces no estaban disponibles o tardaban demasiado en responder preguntas sencillas, y la clienta no necesitaba pagar por uno mejor.
+Los clientes ya pedían por WhatsApp, así que quise hacer un bot que tomara esos pedidos. Primero probé con una IA que llevara toda la conversación, pero los modelos gratuitos fallaban seguido o tardaban demasiado en responder preguntas sencillas, y para la clienta no valía la pena pagar por uno mejor.
 
-**Elegí un flujo guiado** con botones y listas. Es predecible, y una persona puede tomar el chat en cualquier momento.
+**Elegí un menú guiado** con botones y listas. El cliente siempre sabe qué sigue, y una persona del equipo puede continuar la conversación en cualquier momento.
 
-**Lo que costó.** El bot está construido y probado, pero no está en uso. Activarlo exigía otra línea o cambios en el número que sus clientes ya conocen, y el beneficio todavía no lo justificaba.
+**Lo que costó.** El bot está terminado y probado, pero no está en uso. Para activarlo hacía falta otra línea o cambiar la configuración del número que sus clientes ya conocen, y por ahora el beneficio no lo justificaba.
 
-**Lo que aprendí.** También era nuestro proyecto de fin de carrera, y queríamos mostrar estas integraciones. En un proyecto normal, compararía el beneficio real con el costo antes de construir.
+**Lo que aprendí.** Este también era nuestro proyecto de fin de carrera, y queríamos demostrar que podíamos hacer estas integraciones. En otro contexto, antes de construir compararía el beneficio real con lo que cuesta.
 
 ## El recorrido de un pedido
 
@@ -52,6 +52,22 @@ Los clientes ya pedían por WhatsApp, así que quería un bot que recibiera esos
 
 1. La caja envía los productos y las cantidades, pero nunca el precio.
 2. La API lee los precios actuales, calcula el total y guarda el pedido.
-3. Solo cuando el pedido está guardado, la API avisa a la pantalla de la cocina.
+3. Cuando el pedido ya está guardado, la API avisa a la pantalla de la cocina.
 
 El orden de los dos últimos pasos importa. Si la API avisara primero y el guardado fallara, el equipo prepararía un pedido que no existe.
+
+## Cómo sé que funciona
+
+Más de 1.000 pruebas automáticas cubren los pedidos, los permisos, los pagos y la separación de los datos de prueba. Además, en cada pull request se aplican todos los cambios de la base de datos sobre un PostgreSQL vacío, para encontrar los errores antes de que lleguen a los datos reales.
+
+Un despliegue solo se da por terminado cuando la app en línea confirma que tiene la versión que acabo de publicar. Si la versión nueva no arranca, el despliegue falla y me entero.
+
+## Cómo está hoy
+
+La versión 1.0.0 está en línea y la dueña la está probando poco a poco. Aún no tengo cifras de uso para compartir.
+
+## Qué mejoraría
+
+1. **Enterarme primero de los problemas.** Hoy, si la app se cae, la dueña lo nota antes que yo. Agregaría un monitor externo que me avise y un registro de errores.
+2. **Probar con una base de datos real.** Las pruebas del servidor usan una simulada, así que no detectan errores en las reglas de la base de datos ni los que aparecen cuando dos personas cambian el mismo pedido a la vez.
+3. **Evitar que el servidor se duerma.** Usa un plan gratuito que se suspende tras 15 minutos sin visitas, y volver a arrancar puede tardar cerca de un minuto.

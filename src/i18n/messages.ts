@@ -5,7 +5,7 @@ const en = {
   headlineStart: 'I build software',
   headlineEnd: 'and keep it running.',
   intro:
-    "I'm a full-stack developer from Cali, Colombia. I'm looking for my first full-time role, and I'm not waiting for it to start building.",
+    "I'm a full-stack developer from Cali, Colombia. I'm looking for my first full-time role and, in the meantime, I keep building.",
   language: 'Language',
   switchTheme: 'Switch theme',
   projects: 'Projects',
@@ -13,7 +13,7 @@ const en = {
   counterAlt: 'Naticake checkout screen with two cookies in the order',
   screens: 'Naticake screens',
   kitchenCaption: 'Kitchen: orders arrive live, sorted by delivery time.',
-  counterCaption: 'Counter: build the order and charge it.',
+  counterCaption: 'Counter: build the order and take the payment.',
 
   visitors: 'Visitors',
   releaseAlt: 'Two versions of an app on the same server: blue and green',
@@ -50,7 +50,7 @@ const en = {
   viewCode: 'View it on GitHub',
 
   flowAlt:
-    'Diagram: the counter sends an order to the API, the API saves it in PostgreSQL and then tells the kitchen',
+    'Diagram: the counter sends an order to the API, the API saves it in PostgreSQL and then notifies the kitchen',
   counter: 'Counter',
   kitchen: 'Kitchen',
 };
@@ -77,11 +77,11 @@ const es: typeof en = {
   releaseAlt: 'Dos versiones de una app en el mismo servidor: azul y verde',
   versionOne: 'Versión 1',
   versionTwo: 'Versión 2',
-  promote: 'Promover verde',
+  promote: 'Promover la versión verde',
   blueCaption:
-    'Los visitantes usan azul. Verde está lista y la pruebo en una dirección de vista previa.',
+    'Los visitantes usan la versión azul. La verde está lista y la pruebo en otra dirección.',
   greenCaption:
-    'Ahora los visitantes usan verde. Si algo falla, puedo volver a azul.',
+    'Ahora los visitantes usan la versión verde. Si algo falla, puedo volver a la azul.',
 
   fish: 'pez',
   jellyfish: 'medusa',
